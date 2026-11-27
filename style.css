@@ -983,3 +983,8 @@ a {
         scroll-behavior: auto !important;
     }
 }
+#googleSignInButton {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
