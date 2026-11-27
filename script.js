@@ -1,803 +1,501 @@
+// ==========================================
+// SAFEHER - MAIN JAVASCRIPT
+// ==========================================
 
-"use strict";
+// INTRO PAGE
+// The welcome page automatically continues after 7 seconds.
 
-// ========================================
-// SAFEHER - WOMEN SAFETY WEBSITE
-// ========================================
+let introTimer;
 
-// Current location of the user
-let currentLocation = null;
+window.addEventListener("DOMContentLoaded", function () {
+    introTimer = setTimeout(showLanguage, 7000);
+});
 
-// Trusted contacts
-let trustedContacts = [];
+function skipIntro() {
+    clearTimeout(introTimer);
+    showLanguage();
+}
 
-// Local storage key
-const CONTACTS_STORAGE_KEY = "safeherContacts";
+function showLanguage() {
+    clearTimeout(introTimer);
+    showPage("languagePage");
+}
+
+function backToIntro() {
+    showPage("introPage");
+}
 
 
-// ========================================
-// LOAD TRUSTED CONTACTS
-// ========================================
+// ==========================================
+// PAGE NAVIGATION
+// ==========================================
 
-function loadContacts() {
+function showPage(pageId) {
+    document.querySelectorAll(".page").forEach(function (page) {
+        page.classList.add("hidden");
+    });
 
-    try {
+    document.getElementById(pageId).classList.remove("hidden");
 
-        const savedContacts = localStorage.getItem(
-            CONTACTS_STORAGE_KEY
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+
+// ==========================================
+// LANGUAGE PREFERENCE
+// ==========================================
+
+let selectedLanguage = "en";
+
+function selectLanguage(language, button) {
+    selectedLanguage = language;
+
+    document.querySelectorAll(".language-option").forEach(function (option) {
+        option.classList.remove("selected");
+    });
+
+    button.classList.add("selected");
+
+    if (language === "ta") {
+        document.documentElement.lang = "ta";
+    } else {
+        document.documentElement.lang = "en";
+    }
+}
+
+function showAuth() {
+    showPage("authPage");
+
+    if (selectedLanguage === "ta") {
+        document.getElementById("authTitle").textContent = "SafeHer-க்கு வரவேற்கிறோம்";
+        document.getElementById("authDescription").textContent =
+            "உங்கள் பாதுகாப்பு டாஷ்போர்டை அணுக உள்நுழையவும்.";
+        document.getElementById("authSubmitText").textContent = "உள்நுழைய";
+    } else {
+        document.getElementById("authTitle").textContent = "Welcome Back";
+        document.getElementById("authDescription").textContent =
+            "Sign in to access your safety dashboard.";
+        document.getElementById("authSubmitText").textContent = "Sign In";
+    }
+}
+
+
+// ==========================================
+// LOGIN / REGISTRATION DEMONSTRATION
+// ==========================================
+
+let isRegisterMode = false;
+
+function toggleAuth() {
+    isRegisterMode = !isRegisterMode;
+
+    const nameField = document.getElementById("nameField");
+    const title = document.getElementById("authTitle");
+    const description = document.getElementById("authDescription");
+    const submitText = document.getElementById("authSubmitText");
+    const switchText = document.getElementById("switchText");
+    const switchButton = document.getElementById("switchButton");
+    const nameInput = document.getElementById("userName");
+
+    if (isRegisterMode) {
+        nameField.classList.remove("hidden");
+        nameInput.required = true;
+
+        title.textContent = selectedLanguage === "ta"
+            ? "புதிய கணக்கை உருவாக்கவும்"
+            : "Create Your Account";
+
+        description.textContent = selectedLanguage === "ta"
+            ? "SafeHer-இல் பதிவு செய்யவும்."
+            : "Register to get started with SafeHer.";
+
+        submitText.textContent = selectedLanguage === "ta"
+            ? "பதிவு செய்ய"
+            : "Register";
+
+        switchText.textContent = selectedLanguage === "ta"
+            ? "ஏற்கனவே கணக்கு உள்ளதா?"
+            : "Already have an account?";
+
+        switchButton.textContent = selectedLanguage === "ta"
+            ? "உள்நுழைய"
+            : "Sign In";
+
+    } else {
+        nameField.classList.add("hidden");
+        nameInput.required = false;
+
+        title.textContent = selectedLanguage === "ta"
+            ? "மீண்டும் வரவேற்கிறோம்"
+            : "Welcome Back";
+
+        description.textContent = selectedLanguage === "ta"
+            ? "உங்கள் பாதுகாப்பு டாஷ்போர்டை அணுக உள்நுழையவும்."
+            : "Sign in to access your safety dashboard.";
+
+        submitText.textContent = selectedLanguage === "ta"
+            ? "உள்நுழைய"
+            : "Sign In";
+
+        switchText.textContent = selectedLanguage === "ta"
+            ? "கணக்கு இல்லையா?"
+            : "Don't have an account?";
+
+        switchButton.textContent = selectedLanguage === "ta"
+            ? "பதிவு செய்ய"
+            : "Register";
+    }
+}
+
+document.getElementById("authForm").addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const email = document.getElementById("userEmail").value.trim();
+    const name = document.getElementById("userName").value.trim();
+
+    if (!email) {
+        alert("Please enter your email address.");
+        return;
+    }
+
+    // Demonstration only:
+    // This does not create an account or verify an email.
+
+    if (isRegisterMode && !name) {
+        alert("Please enter your name.");
+        return;
+    }
+ document.getElementById("dashboardGreeting").textContent =
+        " Welcome to SafeHer ";
+
+    showPage("dashboardPage");
+});
+
+
+// ==========================================
+// DASHBOARD NAVIGATION
+// ==========================================
+
+function navigateTo(sectionId, button) {
+    document.querySelectorAll(".dashboard-section").forEach(function (section) {
+        section.classList.add("hidden");
+    });
+
+    document.getElementById(sectionId).classList.remove("hidden");
+
+    document.querySelectorAll(".nav-button").forEach(function (navButton) {
+        navButton.classList.remove("active");
+    });
+
+    if (button) {
+        button.classList.add("active");
+    } else {
+        const matchingButton = document.querySelector(
+            '[data-section="' + sectionId + '"]'
         );
 
-        if (savedContacts) {
-
-            const parsedContacts = JSON.parse(savedContacts);
-
-            if (Array.isArray(parsedContacts)) {
-                trustedContacts = parsedContacts;
-            }
-
+        if (matchingButton) {
+            matchingButton.classList.add("active");
         }
-
-    } catch (error) {
-
-        console.error("Unable to load contacts:", error);
-
-        trustedContacts = [];
-
     }
 
-}
-
-
-// ========================================
-// SAVE TRUSTED CONTACTS
-// ========================================
-
-function saveContacts() {
-
-    try {
-
-        localStorage.setItem(
-            CONTACTS_STORAGE_KEY,
-            JSON.stringify(trustedContacts)
-        );
-
-    } catch (error) {
-
-        console.error("Unable to save contacts:", error);
-
-        showMessage(
-            "contactMessage",
-            "Unable to save contacts in this browser."
-        );
-
-    }
-
-}
-
-
-// ========================================
-// ADD BALA AS DEFAULT CONTACT
-// ========================================
-
-function addDefaultContact() {
-
-    const balaNumber = "7695984629";
-
-    const balaExists = trustedContacts.some(function(contact) {
-
-        return normalizePhoneNumber(contact.number) ===
-            normalizePhoneNumber(balaNumber);
-
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
     });
-
-    if (!balaExists) {
-
-        trustedContacts.push({
-
-            id: "bala-" + Date.now(),
-
-            name: "Bala",
-
-            number: balaNumber
-
-        });
-
-        saveContacts();
-
-    }
-
 }
 
 
-// ========================================
-// NORMALIZE PHONE NUMBER
-// ========================================
-
-function normalizePhoneNumber(number) {
-
-    return String(number || "").replace(/\D/g, "");
-
-}
-
-
-// ========================================
-// ADD NEW TRUSTED CONTACT
-// ========================================
-
-function addContact() {
-
-    const nameInput = document.getElementById("contactName");
-
-    const numberInput = document.getElementById("contactNumber");
-
-    if (!nameInput || !numberInput) {
-        return;
-    }
-
-    const name = nameInput.value.trim();
-
-    const number = numberInput.value.trim();
-
-    if (!name || !number) {
-
-        alert("Please enter the contact name and phone number.");
-
-        return;
-
-    }
-
-    // Basic phone number validation
-    if (!/^\+?[0-9\s()-]{7,20}$/.test(number)) {
-
-        alert("Please enter a valid phone number.");
-
-        return;
-
-    }
-
-    // Prevent duplicate phone numbers
-    const duplicate = trustedContacts.some(function(contact) {
-
-        return normalizePhoneNumber(contact.number) ===
-            normalizePhoneNumber(number);
-
-    });
-
-    if (duplicate) {
-
-        alert("This phone number is already in your trusted contacts.");
-
-        return;
-
-    }
-
-    const contact = {
-
-        id: "contact-" + Date.now() + "-" +
-            Math.random().toString(36).slice(2, 8),
-
-        name: name,
-
-        number: number
-
-    };
-
-    trustedContacts.push(contact);
-
-    saveContacts();
-
-    nameInput.value = "";
-
-    numberInput.value = "";
-
-    renderContacts();
-
-    showMessage(
-        "contactMessage",
-        name + " added to your trusted contacts."
-    );
-
-}
-
-
-// ========================================
-// DISPLAY TRUSTED CONTACTS
-// ========================================
-
-function renderContacts() {
-
-    const list = document.getElementById("contactList");
-
-    if (!list) {
-        return;
-    }
-
-    list.innerHTML = "";
-
-    if (trustedContacts.length === 0) {
-
-        const emptyItem = document.createElement("li");
-
-        emptyItem.textContent = "No trusted contacts added yet.";
-
-        list.appendChild(emptyItem);
-
-        return;
-
-    }
-
-    trustedContacts.forEach(function(contact) {
-
-        const item = document.createElement("li");
-
-        // Contact name and number
-        const contactText = document.createElement("span");
-
-        contactText.textContent =
-            contact.name + " - " + contact.number;
-
-        // Delete button
-        const deleteButton = document.createElement("button");
-
-        deleteButton.type = "button";
-
-        deleteButton.textContent = "🗑️ Delete";
-
-        deleteButton.className = "delete-btn";
-
-        deleteButton.onclick = function() {
-
-            removeContact(contact.id);
-
-        };
-
-        // Call button at the end
-        const callButton = document.createElement("a");
-
-        callButton.textContent = "📞 Call";
-
-        callButton.className = "call-btn";
-
-        callButton.href = "tel:" + contact.number.replace(
-            /[\s()-]/g,
-            ""
-        );
-
-        callButton.setAttribute(
-            "aria-label",
-            "Call " + contact.name
-        );
-
-        // Add elements in order
-        item.appendChild(contactText);
-
-        item.appendChild(deleteButton);
-
-        item.appendChild(callButton);
-
-        list.appendChild(item);
-
-    });
-
-}
-
-
-// ========================================
-// DELETE TRUSTED CONTACT
-// ========================================
-
-function removeContact(id) {
-
-    const contact = trustedContacts.find(function(item) {
-
-        return String(item.id) === String(id);
-
-    });
-
-    if (!contact) {
-        return;
-    }
-
-    const confirmed = confirm(
-        "Are you sure you want to remove " +
-        contact.name +
-        " from your trusted contacts?"
-    );
+// ==========================================
+// SIGN OUT
+// ==========================================
+
+function signOut() {
+    const confirmed = confirm("Are you sure you want to sign out?");
 
     if (!confirmed) {
         return;
     }
 
-    trustedContacts = trustedContacts.filter(function(item) {
+    document.getElementById("authForm").reset();
 
-        return String(item.id) !== String(id);
+    showPage("authPage");
 
-    });
-
-    saveContacts();
-
-    renderContacts();
-
-    showMessage(
-        "contactMessage",
-        contact.name + " removed from trusted contacts."
-    );
-
+    alert("You have returned to the login screen.");
 }
 
 
-// ========================================
-// SHOW STATUS MESSAGE
-// ========================================
+// ==========================================
+// LOCATION ASSISTANCE
+// ==========================================
 
-function showMessage(elementId, message) {
-
-    const element = document.getElementById(elementId);
-
-    if (element) {
-
-        element.textContent = message;
-
-    }
-
-}
-
-
-// ========================================
-// GET CURRENT LOCATION
-// ========================================
+let currentLatitude = null;
+let currentLongitude = null;
 
 function getLocation() {
-
     const result = document.getElementById("locationResult");
+    const mapLink = document.getElementById("mapLink");
 
     if (!navigator.geolocation) {
-
-        showMessage(
-            "locationResult",
-            "Your browser does not support location access."
-        );
-
+        result.textContent = "Location is not supported by this browser.";
         return;
-
     }
 
-    showMessage(
-        "locationResult",
-        "Requesting your location permission..."
-    );
+    result.textContent = "Getting your location...";
 
     navigator.geolocation.getCurrentPosition(
+        function (position) {
+            currentLatitude = position.coords.latitude;
+            currentLongitude = position.coords.longitude;
 
-        function(position) {
+            result.textContent =
+                "Latitude: " + currentLatitude.toFixed(5) +
+                " | Longitude: " + currentLongitude.toFixed(5);
 
-            const latitude = position.coords.latitude;
-
-            const longitude = position.coords.longitude;
-
-            currentLocation = {
-
-                latitude: latitude,
-
-                longitude: longitude
-
-            };
-
-            showMessage(
-                "locationResult",
-                "Your location was obtained successfully."
-            );
-
-            // Google Maps URL
-            const mapURL =
+            mapLink.href =
                 "https://www.google.com/maps?q=" +
-                latitude + "," + longitude;
+                currentLatitude + "," + currentLongitude;
 
-            const mapLink = document.getElementById("mapLink");
-
-            if (mapLink) {
-
-                mapLink.href = mapURL;
-
-                mapLink.style.display = "inline-block";
-
-            }
-
-            // Display map
-            showMap(latitude, longitude);
-
+            mapLink.classList.remove("hidden");
         },
 
-        function(error) {
-
-            currentLocation = null;
-
-            let errorMessage =
-                "Unable to get your location.";
-
-            if (error.code === error.PERMISSION_DENIED) {
-
-                errorMessage =
-                    "Location permission was denied. Please allow location access.";
-
-            } else if (error.code === error.POSITION_UNAVAILABLE) {
-
-                errorMessage =
-                    "Your location is currently unavailable.";
-
-            } else if (error.code === error.TIMEOUT) {
-
-                errorMessage =
-                    "Location request timed out. Please try again.";
-
-            }
-
-            showMessage("locationResult", errorMessage);
-
+        function () {
+            result.textContent =
+                "Unable to get location. Please allow location access.";
         },
 
         {
-
             enableHighAccuracy: true,
-
             timeout: 15000,
-
             maximumAge: 0
-
         }
-
     );
-
 }
 
 
-// ========================================
-// DISPLAY GOOGLE MAPS
-// ========================================
+// ==========================================
+// POLICE STATION SEARCH
+// ==========================================
 
-function showMap(latitude, longitude) {
+function findPoliceStations() {
+    const results = [
+        document.getElementById("policeResults"),
+        document.getElementById("policeResultsFull")
+    ];
 
-    const container = document.getElementById("mapContainer");
-
-    if (!container) {
+    if (currentLatitude === null || currentLongitude === null) {
+        alert("Please get your current location first.");
+        navigateTo("locationSection");
         return;
     }
 
-    const mapURL =
-        "https://www.google.com/maps?q=" +
-        latitude + "," + longitude +
-        "&output=embed";
+    const url =
+        "https://www.google.com/maps/search/police+station/@" +
+        currentLatitude + "," + currentLongitude + ",14z";
 
-    container.innerHTML = "";
+    results.forEach(function (container) {
+        if (!container) return;
 
-    const iframe = document.createElement("iframe");
+        container.innerHTML = "";
 
-    iframe.src = mapURL;
+        const item = document.createElement("div");
+        item.className = "result-item";
 
-    iframe.width = "100%";
+        const heading = document.createElement("h3");
+        heading.textContent = "Nearby Police Stations";
 
-    iframe.height = "250";
+        const description = document.createElement("p");
+        description.textContent =
+            "Open Google Maps to view police stations near your location.";
 
-    iframe.style.border = "0";
+        const link = document.createElement("a");
+        link.href = url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.className = "text-link";
+        link.textContent = "View Police Stations →";
 
-    iframe.title = "Your current location";
+        item.appendChild(heading);
+        item.appendChild(description);
+        item.appendChild(link);
 
-    iframe.loading = "lazy";
-
-    iframe.referrerPolicy = "no-referrer-when-downgrade";
-
-    container.appendChild(iframe);
-
+        container.appendChild(item);
+    });
 }
 
 
-// ========================================
-// GET LOCATION AS A PROMISE
-// ========================================
+// ==========================================
+// TRUSTED CONTACTS
+// ==========================================
 
-function getCurrentPosition() {
+let trustedContacts = [];
 
-    return new Promise(function(resolve, reject) {
+function renderContacts() {
+    const list = document.getElementById("contactsList");
+    list.innerHTML = "";
 
-        if (!navigator.geolocation) {
+    trustedContacts.forEach(function (contact, index) {
+        const item = document.createElement("div");
+        item.className = "contact-item";
 
-            reject(
-                new Error("Location is not supported by this browser.")
+        const details = document.createElement("div");
+
+        const name = document.createElement("h3");
+        name.textContent = contact.name;
+
+        const phone = document.createElement("p");
+        phone.textContent = contact.phone;
+
+        details.appendChild(name);
+        details.appendChild(phone);
+
+        const actions = document.createElement("div");
+        actions.className = "contact-actions";
+
+        const callButton = document.createElement("a");
+        callButton.className = "small-button";
+        callButton.href = "tel:" + contact.phone;
+        callButton.textContent = "Call";
+
+        const smsButton = document.createElement("a");
+        smsButton.className = "small-button";
+        smsButton.href =
+            "sms:" + contact.phone +
+            "?body=" + encodeURIComponent(
+                "Emergency! I need assistance. Please contact me."
             );
+        smsButton.textContent = "SMS";
 
-            return;
+        const deleteButton = document.createElement("button");
+        deleteButton.className = "small-button delete-button";
+        deleteButton.textContent = "Delete";
 
-        }
+        deleteButton.onclick = function () {
+            trustedContacts.splice(index, 1);
+            renderContacts();
+        };
 
-        navigator.geolocation.getCurrentPosition(
+        actions.appendChild(callButton);
+        actions.appendChild(smsButton);
+        actions.appendChild(deleteButton);
 
-            resolve,
+        item.appendChild(details);
+        item.appendChild(actions);
 
-            reject,
-
-            {
-
-                enableHighAccuracy: true,
-
-                timeout: 15000,
-
-                maximumAge: 0
-
-            }
-
-        );
-
+        list.appendChild(item);
     });
-
 }
 
+document.getElementById("contactForm").addEventListener("submit", function (event) {
+    event.preventDefault();
 
-// ========================================
-// SOS DEMO
-// ========================================
-async function sendSOS() {
+    const name = document.getElementById("contactName").value.trim();
+    const phone = document.getElementById("contactPhone").value.trim();
 
-    const status = document.getElementById("sosMessage");
+    if (!name || !phone) {
+        alert("Please enter the contact name and phone number.");
+        return;
+    }
 
+    trustedContacts.push({
+        name: name,
+        phone: phone
+    });
+
+    this.reset();
+    renderContacts();
+});
+
+
+// ==========================================
+// SOS MESSAGE
+// ==========================================
+
+function sendSOSMessage() {
     if (trustedContacts.length === 0) {
-        status.textContent =
-            "Please add trusted contacts before sending SOS.";
+        alert("Please add trusted contacts first.");
         return;
     }
 
-    let locationURL = "Location unavailable";
+    let message =
+        "SOS! I need emergency assistance. Please contact me.";
 
-    // Get the current location
-    try {
-        const position = currentLocation
-            ? null
-            : await getCurrentPosition();
-
-        if (position) {
-            currentLocation = {
-                latitude: position.coords.latitude,
-                longitude: position.coords.longitude
-            };
-        }
-
-        if (currentLocation) {
-            locationURL =
-                "https://www.google.com/maps?q=" +
-                currentLocation.latitude + "," +
-                currentLocation.longitude;
-        }
-
-    } catch (error) {
-        console.error("Location unavailable:", error);
+    if (currentLatitude !== null && currentLongitude !== null) {
+        message +=
+            " My location: https://www.google.com/maps?q=" +
+            currentLatitude + "," + currentLongitude;
     }
 
-    // Collect all trusted contact numbers
-    const phoneNumbers = trustedContacts.map(function(contact) {
-        return contact.number.replace(/[\s()-]/g, "");
-    });
+    // Opens the messaging app.
+    // The user must select recipients and send the message.
 
-    // Prepare the SOS message
-    const message =
-        "SOS ALERT from SafeHer!\n\n" +
-        "I may need emergency assistance. " +
-        "Please contact me as soon as possible.\n\n" +
-        "My current location: " + locationURL;
+    const smsLink =
+        "sms:?body=" + encodeURIComponent(message);
 
-    // Confirm before opening the messaging app
-    const confirmed = confirm(
-        "Prepare an SOS message for all " +
-        trustedContacts.length +
-        " trusted contacts?"
-    );
-
-    if (!confirmed) {
-        status.textContent = "SOS message cancelled.";
-        return;
-    }
-
-    // Create a multi-recipient SMS link
-    const recipients = phoneNumbers.join(",");
-
-    const smsURL =
-        "sms:" + recipients +
-        "?body=" + encodeURIComponent(message);
-
-    status.textContent =
-        "Opening your messaging app. Please review and send the SOS message to all trusted contacts.";
-
-    window.location.href = smsURL;
+    window.location.href = smsLink;
 }
 
 
-// ========================================
-// AI ASSISTANCE - CHAT MESSAGE
-// ========================================
+// ==========================================
+// SIMPLE AI ASSISTANT DEMONSTRATION
+// ==========================================
 
-function addChatMessage(message, sender) {
+document.getElementById("chatForm").addEventListener("submit", function (event) {
+    event.preventDefault();
 
-    const chat = document.getElementById("chatMessages");
+    const input = document.getElementById("chatInput");
+    const message = input.value.trim();
 
-    if (!chat) {
-        return;
-    }
+    if (!message) return;
 
-    const paragraph = document.createElement("p");
-
-    if (sender === "user") {
-
-        paragraph.textContent = "You: " + message;
-
-    } else {
-
-        paragraph.textContent =
-            "SafeHer Assistant: " + message;
-
-    }
-
-    chat.appendChild(paragraph);
-
-    chat.scrollTop = chat.scrollHeight;
-
-}
-
-
-// ========================================
-// AI ASSISTANCE - ASK QUESTION
-// ========================================
-
-function askAI() {
-
-    const input = document.getElementById("aiInput");
-
-    if (!input) {
-        return;
-    }
-
-    const question = input.value.trim();
-
-    if (!question) {
-        return;
-    }
-
-    // Display user's question
-    addChatMessage(question, "user");
-
-    // Clear input
+    addChatMessage(message, "user-message");
     input.value = "";
 
-    // Get demo response
-    const answer = getSafetyResponse(question.toLowerCase());
+    setTimeout(function () {
+        const response = getSafetyResponse(message);
+        addChatMessage(response, "assistant-message");
+    }, 400);
+});
 
-    // Display assistant response
-    addChatMessage(answer, "assistant");
-
-}
-
-
-// ========================================
-// AI ASSISTANCE - DEMO RESPONSES
-// ========================================
-
-function getSafetyResponse(question) {
-
-    // Emergency or danger
-    if (
-        question.includes("emergency") ||
-        question.includes("danger") ||
-        question.includes("help") ||
-        question.includes("unsafe")
-    ) {
-
-        return "If you are in immediate danger, move to a safer public place if possible. Contact someone you trust or call India's emergency number 112. You can also use the SOS feature to prepare a message for your trusted contact.";
-
-    }
-
-    // Location assistance
-    if (
-        question.includes("location") ||
-        question.includes("share") ||
-        question.includes("map")
-    ) {
-
-        return "Open Location Assistance and select Get My Location. Allow location access when your browser asks. You can then use the SOS feature to include your location in a message to your trusted contact.";
-
-    }
-
-    // Trusted contacts
-    if (
-        question.includes("contact") ||
-        question.includes("trusted") ||
-        question.includes("bala")
-    ) {
-
-        return "Open Trusted Contacts to view your saved contacts. You can call a trusted person using the Call button or prepare an SOS message using the SOS feature.";
-
-    }
-
-    // Police or emergency number
-    if (
-        question.includes("police") ||
-        question.includes("112")
-    ) {
-
-        return "In India, call 112 for emergency assistance. If possible, provide your location and explain the situation clearly.";
-
-    }
-
-    // SOS message
-    if (
-        question.includes("sos") ||
-        question.includes("message") ||
-        question.includes("sms")
-    ) {
-
-        return "Add a trusted contact and allow location access. When you select SOS, SafeHer prepares a message with your location link and opens your messaging app for you to review and send it.";
-
-    }
-
-    // Calling trusted contact
-    if (
-        question.includes("call") ||
-        question.includes("phone")
-    ) {
-
-        return "Open Trusted Contacts and select the Call button next to the person you want to contact. Your phone's calling app will open with their number.";
-
-    }
-
-    // Default response
-    return "I am the SafeHer safety assistance demo. You can ask about emergency help, sharing your location, trusted contacts, calling someone, or using the SOS feature. For immediate danger, contact emergency services.";
-
-}
-
-
-// ========================================
-// DELETE AI CHAT
-// ========================================
-
-function deleteChat() {
-
+function addChatMessage(message, className) {
     const chat = document.getElementById("chatMessages");
 
-    if (!chat) {
-        return;
-    }
+    const bubble = document.createElement("div");
+    bubble.className = "chat-bubble " + className;
+    bubble.textContent = message;
 
-    const confirmed = confirm(
-        "Are you sure you want to delete the entire chat?"
-    );
-
-    if (confirmed) {
-
-        chat.innerHTML = "";
-
-        const welcomeMessage = document.createElement("div");
-
-        welcomeMessage.className =
-            "chat-bubble assistant-message";
-
-        welcomeMessage.textContent =
-            "Welcome to SafeHer. How can I help you with general safety information?";
-
-        chat.appendChild(welcomeMessage);
-
-    }
-
+    chat.appendChild(bubble);
+    chat.scrollTop = chat.scrollHeight;
 }
 
-// ========================================
-// INITIALIZE WEBSITE
-// ========================================
+function getSafetyResponse(message) {
+    const text = message.toLowerCase();
 
-document.addEventListener("DOMContentLoaded", function() {
+    if (text.includes("emergency") || text.includes("help")) {
+        return "If you are in immediate danger, contact India's emergency number 112. Move to a safer public place if possible.";
+    }
 
-    // Load existing contacts
-    loadContacts();
+    if (text.includes("location") || text.includes("share")) {
+        return "You can use the Location section to view your location and open it in Google Maps. Share it only with people you trust.";
+    }
 
-    // Add Bala if not already saved
-    addDefaultContact();
+    if (text.includes("police")) {
+        return "Use the Police Stations section to search for nearby police stations through Google Maps.";
+    }
 
-    // Display trusted contacts
-    renderContacts();
+    return "Stay aware of your surroundings, keep your phone charged, and contact someone you trust if you feel unsafe. This is general safety guidance, not an emergency service.";
+}
 
-});
+function deleteChat() {
+    const chat = document.getElementById("chatMessages");
+
+    chat.innerHTML = "";
+
+    addChatMessage(
+        "Chat history cleared. How can I help you with general safety information?",
+        "assistant-message"
+    );
+}
