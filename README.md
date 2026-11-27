@@ -1,7 +1,7 @@
 # SAFHER360– Women’s Safety Website
 * SafeHer is a women’s safety website prototype designed to make essential safety tools and trusted-contact information easier to access in one place. It provides a simple dashboard with quick access to safety features, location information, and emergency resources.
 
-## Live Demo
+## Live WEBPAGE
 
 [Open SafeHer](https://kishanik.github.io/SAFHER360/)
 
@@ -72,4 +72,5 @@ SafeHer was created as a student project to explore how web technologies can bri
 
 **Built as a student project with the goal of making safety resources easier to access.**
 
-👨‍💻 https://github.com/balasubramani4690-stack
+👨‍💻 https://github.com/balasubramani4690-stack(RESEARCH ANALYST)
+👨‍💻 https://github.com/Kishanik (DEVELOPER)
