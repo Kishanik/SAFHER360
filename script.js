@@ -29,21 +29,29 @@ function backToIntro() {
 // ==========================================
 // PAGE NAVIGATION
 // ==========================================
-
 function showPage(pageId) {
+    const targetPage = document.getElementById(pageId);
+
+    // Stop if the requested page does not exist
+    if (!targetPage) {
+        console.error("Page not found:", pageId);
+        return;
+    }
+
+    // Hide all pages
     document.querySelectorAll(".page").forEach(function (page) {
         page.classList.add("hidden");
     });
 
-    document.getElementById(pageId).classList.remove("hidden");
+    // Show the selected page
+    targetPage.classList.remove("hidden");
 
+    // Scroll to the top
     window.scrollTo({
         top: 0,
         behavior: "smooth"
     });
 }
-
-
 // ==========================================
 // LANGUAGE PREFERENCE
 // ==========================================
@@ -282,7 +290,6 @@ function getLocation() {
 
 function findPoliceStations() {
     const results = [
-        document.getElementById("policeResults"),
         document.getElementById("policeResultsFull")
     ];
 
