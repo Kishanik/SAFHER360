@@ -2,8 +2,20 @@
 // SAFEHER - MAIN JAVASCRIPT
 // ==========================================
 
+// ==========================================
+// GOOGLE SIGN-IN CONFIGURATION
+// ==========================================
+
+const GOOGLE_CLIENT_ID =
+    "1019689067917-m34cepuh2ddl59cdf3hq53f5j05ij5v7.apps.googleusercontent.com";
+
+const APPS_SCRIPT_URL =
+    "https://script.google.com/macros/s/AKfycbwUsrw6Wyf09PQwHWcUbYE0OEcR5fxYT3nv4A6gvl-0wkR4xZU89NwkE0gyMTzZfwxXfg/exec";
+
+
+// ==========================================
 // INTRO PAGE
-// The welcome page automatically continues after 7 seconds.
+// ==========================================
 
 let introTimer;
 
@@ -29,29 +41,28 @@ function backToIntro() {
 // ==========================================
 // PAGE NAVIGATION
 // ==========================================
+
 function showPage(pageId) {
     const targetPage = document.getElementById(pageId);
 
-    // Stop if the requested page does not exist
     if (!targetPage) {
         console.error("Page not found:", pageId);
         return;
     }
 
-    // Hide all pages
     document.querySelectorAll(".page").forEach(function (page) {
         page.classList.add("hidden");
     });
 
-    // Show the selected page
     targetPage.classList.remove("hidden");
 
-    // Scroll to the top
     window.scrollTo({
         top: 0,
         behavior: "smooth"
     });
 }
+
+
 // ==========================================
 // LANGUAGE PREFERENCE
 // ==========================================
@@ -65,52 +76,77 @@ function selectLanguage(language, button) {
         option.classList.remove("selected");
     });
 
-    button.classList.add("selected");
-
-    if (language === "ta") {
-        document.documentElement.lang = "ta";
-    } else {
-        document.documentElement.lang = "en";
+    if (button) {
+        button.classList.add("selected");
     }
+
+    document.documentElement.lang =
+        language === "ta" ? "ta" : "en";
 }
 
 function showAuth() {
     showPage("authPage");
+
+    const title = document.getElementById("authTitle");
+    const description = document.getElementById("authDescription");
+    const status = document.getElementById("googleSignInStatus");
 
     if (selectedLanguage === "ta") {
-        document.getElementById("authTitle").textContent = "SafeHer-க்கு வரவேற்கிறோம்";
-        document.getElementById("authDescription").textContent =
-            "உங்கள் பாதுகாப்பு டாஷ்போர்டை அணுக உள்நுழையவும்.";
-        document.getElementById("authSubmitText").textContent = "உள்நுழைய";
+        if (title) {
+            title.textContent = "SafeHer-க்கு வரவேற்கிறோம்";
+        }
+
+        if (description) {
+            description.textContent =
+                "உங்கள் பாதுகாப்பு டாஷ்போர்டை அணுக Google கணக்கில் உள்நுழையவும்.";
+        }
+
+        if (status) {
+            status.textContent =
+                "உங்கள் Google கணக்கு சரிபார்க்கப்படும்.";
+        }
     } else {
-        document.getElementById("authTitle").textContent = "Welcome Back";
-        document.getElementById("authDescription").textContent =
-            "Sign in to access your safety dashboard.";
-        document.getElementById("authSubmitText").textContent = "Sign In";
+        if (title) {
+            title.textContent = "Welcome to SafeHer";
+        }
+
+        if (description) {
+            description.textContent =
+                "Sign in with your Google account to access your safety dashboard.";
+        }
+
+        if (status) {
+            status.textContent =
+                "Your Google account will be verified before sign-in.";
+        }
     }
 }
+
+
 // ==========================================
-// GOOGLE SIGN-IN
+// GOOGLE SIGN-IN BUTTON
 // ==========================================
-
-const GOOGLE_CLIENT_ID =
-    "1019689067917-m34cepuh2ddl59cdf3hq53f5j05ij5v7.apps.googleusercontent.com";
-
-const APPS_SCRIPT_URL =
-    "https://script.google.com/macros/s/AKfycbwUsrw6Wyf09PQwHWcUbYE0OEcR5fxYT3nv4A6gvl-0wkR4xZU89NwkE0gyMTzZfwxXfg/exec";
-
-function showAuth() {
-    showPage("authPage");
-
-    const status = document.getElementById("googleSignInStatus");
-    if (status) {
-        status.textContent = "Sign in with your Google account to continue.";
-    }
-}
 
 function initializeGoogleSignIn() {
+    const buttonContainer =
+        document.getElementById("googleSignInButton");
+
+    const status =
+        document.getElementById("googleSignInStatus");
+
+    if (!buttonContainer) {
+        console.error("Google Sign-In button container is missing.");
+        return;
+    }
+
     if (!window.google || !google.accounts || !google.accounts.id) {
-        console.error("Google Sign-In could not load.");
+        console.error("Google Identity Services did not load.");
+
+        if (status) {
+            status.textContent =
+                "Google Sign-In could not load. Please refresh the page.";
+        }
+
         return;
     }
 
@@ -119,39 +155,76 @@ function initializeGoogleSignIn() {
         callback: handleGoogleSignIn
     });
 
-    const buttonContainer = document.getElementById("googleSignInButton");
+    buttonContainer.innerHTML = "";
 
-    if (buttonContainer) {
-        buttonContainer.innerHTML = "";
+    google.accounts.id.renderButton(buttonContainer, {
+        theme: "outline",
+        size: "large",
+        shape: "pill",
+        text: "signin_with",
+        width: 280
+    });
 
-        google.accounts.id.renderButton(buttonContainer, {
-            theme: "outline",
-            size: "large",
-            shape: "pill",
-            text: "signin_with",
-            width: 280
-        });
+    if (status) {
+        status.textContent =
+            "Your Google account will be verified before sign-in.";
     }
 }
 
+
+// ==========================================
+// HANDLE GOOGLE SIGN-IN RESPONSE
+// ==========================================
+
 function handleGoogleSignIn(response) {
-    const status = document.getElementById("googleSignInStatus");
-    const credentialInput = document.getElementById("googleCredential");
-    const authForm = document.getElementById("safeherAuthForm");
+    const status =
+        document.getElementById("googleSignInStatus");
+
+    const credentialInput =
+        document.getElementById("googleCredential");
+
+    const authForm =
+        document.getElementById("safeherAuthForm");
 
     if (!response || !response.credential) {
-        status.textContent = "Google sign-in did not return a credential.";
+        if (status) {
+            status.textContent =
+                "Google Sign-In did not return a credential. Please try again.";
+        }
+
         return;
     }
 
-    status.textContent = "Verifying your Google account…";
+    if (!credentialInput || !authForm) {
+        console.error(
+            "Google credential input or authentication form is missing."
+        );
+
+        if (status) {
+            status.textContent =
+                "The sign-in form is incomplete. Please check the website setup.";
+        }
+
+        return;
+    }
+
+    if (status) {
+        status.textContent = "Verifying your Google account…";
+    }
+
     credentialInput.value = response.credential;
     authForm.action = APPS_SCRIPT_URL;
     authForm.submit();
 }
 
+
+// ==========================================
+// RECEIVE RESULT FROM APPS SCRIPT
+// ==========================================
+
 window.addEventListener("message", function (event) {
-    const iframe = document.getElementById("safeherAuthFrame");
+    const iframe =
+        document.getElementById("safeherAuthFrame");
 
     if (!iframe || event.source !== iframe.contentWindow) {
         return;
@@ -164,30 +237,50 @@ window.addEventListener("message", function (event) {
         return;
     }
 
-    const status = document.getElementById("googleSignInStatus");
+    const status =
+        document.getElementById("googleSignInStatus");
 
     try {
-        const encoded = event.data.substring("SAFEHER_RESULT:".length);
-        const decoded = decodeURIComponent(escape(atob(encoded)));
+        const encoded =
+            event.data.substring("SAFEHER_RESULT:".length);
+
+        const decoded =
+            decodeURIComponent(escape(atob(encoded)));
+
         const result = JSON.parse(decoded);
 
         if (!result.success) {
-            status.textContent = "Sign-in could not be verified. Please try again.";
+            if (status) {
+                status.textContent =
+                    "Sign-in could not be verified. Please try again.";
+            }
+
             return;
         }
 
-        document.getElementById("dashboardGreeting").textContent =
-            "Welcome to SafeHer, " + result.name;
+        const greeting =
+            document.getElementById("dashboardGreeting");
 
-        status.textContent = result.emailSent
-            ? "Signed in. A confirmation email was sent to " + result.email
-            : "Signed in, but the confirmation email could not be sent.";
+        if (greeting) {
+            greeting.textContent =
+                "Welcome to SafeHer, " + result.name;
+        }
+
+        if (status) {
+            status.textContent = result.emailSent
+                ? "Signed in. A confirmation email was sent to " + result.email
+                : "Signed in, but the confirmation email could not be sent.";
+        }
 
         showPage("dashboardPage");
 
     } catch (error) {
-        status.textContent = "Could not complete sign-in. Please try again.";
-        console.error(error);
+        console.error("Sign-in result error:", error);
+
+        if (status) {
+            status.textContent =
+                "Could not complete sign-in. Please try again.";
+        }
     }
 });
 
@@ -197,11 +290,13 @@ window.addEventListener("message", function (event) {
 // ==========================================
 
 function signOut() {
-    const confirmed = confirm("Are you sure you want to sign out?");
+    const confirmed =
+        confirm("Are you sure you want to sign out?");
 
     if (!confirmed) {
         return;
     }
+
     showPage("authPage");
 
     alert("You have returned to the login screen.");
@@ -216,35 +311,50 @@ let currentLatitude = null;
 let currentLongitude = null;
 
 function getLocation() {
-    const result = document.getElementById("locationResult");
-    const mapLink = document.getElementById("mapLink");
+    const result =
+        document.getElementById("locationResult");
+
+    const mapLink =
+        document.getElementById("mapLink");
 
     if (!navigator.geolocation) {
-        result.textContent = "Location is not supported by this browser.";
+        if (result) {
+            result.textContent =
+                "Location is not supported by this browser.";
+        }
+
         return;
     }
 
-    result.textContent = "Getting your location...";
+    if (result) {
+        result.textContent = "Getting your location...";
+    }
 
     navigator.geolocation.getCurrentPosition(
         function (position) {
             currentLatitude = position.coords.latitude;
             currentLongitude = position.coords.longitude;
 
-            result.textContent =
-                "Latitude: " + currentLatitude.toFixed(5) +
-                " | Longitude: " + currentLongitude.toFixed(5);
+            if (result) {
+                result.textContent =
+                    "Latitude: " + currentLatitude.toFixed(5) +
+                    " | Longitude: " + currentLongitude.toFixed(5);
+            }
 
-            mapLink.href =
-                "https://www.google.com/maps?q=" +
-                currentLatitude + "," + currentLongitude;
+            if (mapLink) {
+                mapLink.href =
+                    "https://www.google.com/maps?q=" +
+                    currentLatitude + "," + currentLongitude;
 
-            mapLink.classList.remove("hidden");
+                mapLink.classList.remove("hidden");
+            }
         },
 
         function () {
-            result.textContent =
-                "Unable to get location. Please allow location access.";
+            if (result) {
+                result.textContent =
+                    "Unable to get location. Please allow location access.";
+            }
         },
 
         {
@@ -261,13 +371,16 @@ function getLocation() {
 // ==========================================
 
 function findPoliceStations() {
-    const results = [
-        document.getElementById("policeResultsFull")
-    ];
+    const container =
+        document.getElementById("policeResultsFull");
 
     if (currentLatitude === null || currentLongitude === null) {
         alert("Please get your current location first.");
-        navigateTo("locationSection");
+
+        if (typeof navigateTo === "function") {
+            navigateTo("locationSection");
+        }
+
         return;
     }
 
@@ -275,34 +388,35 @@ function findPoliceStations() {
         "https://www.google.com/maps/search/police+station/@" +
         currentLatitude + "," + currentLongitude + ",14z";
 
-    results.forEach(function (container) {
-        if (!container) return;
+    if (!container) {
+        console.error("Police station results container is missing.");
+        return;
+    }
 
-        container.innerHTML = "";
+    container.innerHTML = "";
 
-        const item = document.createElement("div");
-        item.className = "result-item";
+    const item = document.createElement("div");
+    item.className = "result-item";
 
-        const heading = document.createElement("h3");
-        heading.textContent = "Nearby Police Stations";
+    const heading = document.createElement("h3");
+    heading.textContent = "Nearby Police Stations";
 
-        const description = document.createElement("p");
-        description.textContent =
-            "Open Google Maps to view police stations near your location.";
+    const description = document.createElement("p");
+    description.textContent =
+        "Open Google Maps to view police stations near your location.";
 
-        const link = document.createElement("a");
-        link.href = url;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        link.className = "text-link";
-        link.textContent = "View Police Stations →";
+    const link = document.createElement("a");
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.className = "text-link";
+    link.textContent = "View Police Stations →";
 
-        item.appendChild(heading);
-        item.appendChild(description);
-        item.appendChild(link);
+    item.appendChild(heading);
+    item.appendChild(description);
+    item.appendChild(link);
 
-        container.appendChild(item);
-    });
+    container.appendChild(item);
 }
 
 
@@ -313,7 +427,13 @@ function findPoliceStations() {
 let trustedContacts = [];
 
 function renderContacts() {
-    const list = document.getElementById("contactsList");
+    const list =
+        document.getElementById("contactsList");
+
+    if (!list) {
+        return;
+    }
+
     list.innerHTML = "";
 
     trustedContacts.forEach(function (contact, index) {
@@ -346,6 +466,7 @@ function renderContacts() {
             "?body=" + encodeURIComponent(
                 "Emergency! I need assistance. Please contact me."
             );
+
         smsButton.textContent = "SMS";
 
         const deleteButton = document.createElement("button");
@@ -368,25 +489,33 @@ function renderContacts() {
     });
 }
 
-document.getElementById("contactForm").addEventListener("submit", function (event) {
-    event.preventDefault();
+const contactForm =
+    document.getElementById("contactForm");
 
-    const name = document.getElementById("contactName").value.trim();
-    const phone = document.getElementById("contactPhone").value.trim();
+if (contactForm) {
+    contactForm.addEventListener("submit", function (event) {
+        event.preventDefault();
 
-    if (!name || !phone) {
-        alert("Please enter the contact name and phone number.");
-        return;
-    }
+        const name =
+            document.getElementById("contactName").value.trim();
 
-    trustedContacts.push({
-        name: name,
-        phone: phone
+        const phone =
+            document.getElementById("contactPhone").value.trim();
+
+        if (!name || !phone) {
+            alert("Please enter the contact name and phone number.");
+            return;
+        }
+
+        trustedContacts.push({
+            name: name,
+            phone: phone
+        });
+
+        this.reset();
+        renderContacts();
     });
-
-    this.reset();
-    renderContacts();
-});
+}
 
 
 // ==========================================
@@ -422,25 +551,43 @@ function sendSOSMessage() {
 // SIMPLE AI ASSISTANT DEMONSTRATION
 // ==========================================
 
-document.getElementById("chatForm").addEventListener("submit", function (event) {
-    event.preventDefault();
+const chatForm =
+    document.getElementById("chatForm");
 
-    const input = document.getElementById("chatInput");
-    const message = input.value.trim();
+if (chatForm) {
+    chatForm.addEventListener("submit", function (event) {
+        event.preventDefault();
 
-    if (!message) return;
+        const input =
+            document.getElementById("chatInput");
 
-    addChatMessage(message, "user-message");
-    input.value = "";
+        if (!input) {
+            return;
+        }
 
-    setTimeout(function () {
-        const response = getSafetyResponse(message);
-        addChatMessage(response, "assistant-message");
-    }, 400);
-});
+        const message = input.value.trim();
+
+        if (!message) {
+            return;
+        }
+
+        addChatMessage(message, "user-message");
+        input.value = "";
+
+        setTimeout(function () {
+            const response = getSafetyResponse(message);
+            addChatMessage(response, "assistant-message");
+        }, 400);
+    });
+}
 
 function addChatMessage(message, className) {
-    const chat = document.getElementById("chatMessages");
+    const chat =
+        document.getElementById("chatMessages");
+
+    if (!chat) {
+        return;
+    }
 
     const bubble = document.createElement("div");
     bubble.className = "chat-bubble " + className;
@@ -469,7 +616,12 @@ function getSafetyResponse(message) {
 }
 
 function deleteChat() {
-    const chat = document.getElementById("chatMessages");
+    const chat =
+        document.getElementById("chatMessages");
+
+    if (!chat) {
+        return;
+    }
 
     chat.innerHTML = "";
 
