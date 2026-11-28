@@ -1,5 +1,7 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,16 +12,23 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap"
-          rel="stylesheet">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
 </head>
 
 <body>
 
-    <!-- WELCOME / INTRO PAGE -->
+    <!-- ======================================
+         WELCOME / INTRO PAGE
+    ======================================= -->
+
     <section id="introPage" class="page intro-page">
 
         <header class="topbar">
+
             <a class="brand" href="#" aria-label="SafeHer home">
                 <span class="brand-icon">🛡️</span>
                 <span>SafeHer</span>
@@ -28,9 +37,11 @@
             <button class="skip-button" onclick="skipIntro()">
                 Skip Intro →
             </button>
+
         </header>
 
         <main class="hero">
+
             <div class="hero-content">
 
                 <p class="hero-tagline">
@@ -54,109 +65,165 @@
             </div>
 
             <div class="hero-visual">
+
                 <div class="shield-circle">
                     <span class="large-shield">🛡️</span>
                 </div>
 
                 <p>Safety starts with awareness.</p>
+
             </div>
+
         </main>
 
         <section class="emergency-banner">
+
             <div>
                 <p class="eyebrow">EMERGENCY ASSISTANCE</p>
                 <h2>Need Emergency Help?</h2>
                 <p>Your safety is our priority.</p>
             </div>
 
-            <a class="sos-button" href="tel:112" aria-label="Call emergency number 112">
+            <a
+                class="sos-button"
+                href="tel:112"
+                aria-label="Call emergency number 112">
                 SOS
             </a>
+
         </section>
 
         <footer class="welcome-footer">
+
             <h2>Be Aware. Be Confident. Be Safe.</h2>
+
             <p>
                 Building awareness and making safety information
                 accessible to everyone.
             </p>
+
             <span>© 2026 SafeHer | Student Project Prototype</span>
+
         </footer>
 
     </section>
 
 
-    <!-- LANGUAGE PREFERENCE PAGE -->
+    <!-- ======================================
+         LANGUAGE PREFERENCE PAGE
+    ======================================= -->
+
     <section id="languagePage" class="page centered-page hidden">
 
         <div class="auth-card">
+
             <div class="auth-logo">🛡️ SafeHer</div>
 
             <p class="eyebrow">WELCOME TO SAFEHER</p>
+
             <h1>Select Your Language</h1>
-            <p class="muted">Choose your preferred language.</p>
+
+            <p class="muted">
+                Choose your preferred language.
+            </p>
 
             <div class="language-options">
-                <button class="language-option selected"
-                        onclick="selectLanguage('en', this)">
+
+                <button
+                    class="language-option selected"
+                    onclick="selectLanguage('en', this)">
                     English
                 </button>
 
-                <button class="language-option"
-                        onclick="selectLanguage('ta', this)">
+                <button
+                    class="language-option"
+                    onclick="selectLanguage('ta', this)">
                     தமிழ்
                 </button>
+
             </div>
 
-            <button class="primary-button full-button"
-                    onclick="showAuth()">
+            <button
+                class="primary-button full-button"
+                onclick="showAuth()">
                 Continue →
             </button>
 
             <button class="text-button" onclick="backToIntro()">
                 ← Back to Welcome Page
             </button>
+
         </div>
 
     </section>
-<!-- GOOGLE SIGN-IN PAGE -->
-<section id="authPage" class="page centered-page hidden">
-
-    <div class="auth-card">
-        <div class="auth-logo">🛡️ SafeHer</div>
-
-        <p class="eyebrow">YOUR SAFETY STARTS HERE</p>
-        <h1 id="authTitle">Welcome to SafeHer</h1>
-        <p class="muted" id="authDescription">
-            Sign in with your Google account to access your safety dashboard.
-        </p>
-
-        <div id="googleSignInButton"></div>
-
-        <p id="googleSignInStatus" class="demo-note" aria-live="polite">
-            Your Google account will be verified before sign-in.
-        </p>
-
-        <button class="text-button" onclick="showLanguage()">
-            ← Back
-        </button>
-    </div>
-</section>
-
-<!-- Hidden form used to send the Google credential to Apps Script -->
-<iframe name="safeherAuthFrame" id="safeherAuthFrame" class="hidden"></iframe>
-
-<form id="safeherAuthForm"
-      method="POST"
-      target="safeherAuthFrame"
-      action="https://script.google.com/macros/s/AKfycbwUsrw6Wyf09PQwHWcUbYE0OEcR5fxYT3nv4A6gvl-0wkR4xZU89NwkE0gyMTzZfwxXfg/exec"
-      class="hidden">
-    <input type="hidden" name="credential" id="googleCredential">
-</form>
 
 
-    <!-- DASHBOARD -->
+    <!-- ======================================
+         GOOGLE SIGN-IN PAGE
+    ======================================= -->
+
+    <section id="authPage" class="page centered-page hidden">
+
+        <div class="auth-card">
+
+            <div class="auth-logo">🛡️ SafeHer</div>
+
+            <p class="eyebrow">YOUR SAFETY STARTS HERE</p>
+
+            <h1 id="authTitle">Welcome to SafeHer</h1>
+
+            <p class="muted" id="authDescription">
+                Sign in with your Google account to access your safety dashboard.
+            </p>
+
+            <div id="googleSignInButton"></div>
+
+            <p
+                id="googleSignInStatus"
+                class="demo-note"
+                aria-live="polite">
+                Your Google account will be verified before sign-in.
+            </p>
+
+            <button class="text-button" onclick="showLanguage()">
+                ← Back
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- Hidden form used for Google Sign-In -->
+
+    <iframe
+        name="safeherAuthFrame"
+        id="safeherAuthFrame"
+        class="hidden">
+    </iframe>
+
+    <form
+        id="safeherAuthForm"
+        method="POST"
+        target="safeherAuthFrame"
+        action="https://script.google.com/macros/s/AKfycbwUsrw6Wyf09PQwHWcUbYE0OEcR5fxYT3nv4A6gvl-0wkR4xZU89NwkE0gyMTzZfwxXfg/exec"
+        class="hidden">
+
+        <input
+            type="hidden"
+            name="credential"
+            id="googleCredential">
+
+    </form>
+
+
+    <!-- ======================================
+         DASHBOARD
+    ======================================= -->
+
     <section id="dashboardPage" class="page dashboard-page hidden">
+
+        <!-- SIDEBAR -->
 
         <aside class="sidebar">
 
@@ -168,123 +235,242 @@
 
             <nav class="side-navigation">
 
-                <button class="nav-button active"
-                        data-section="homeSection"
-                        onclick="navigateTo('homeSection', this)">
+                <!-- HOME -->
+
+                <button
+                    class="nav-button active"
+                    data-section="homeSection"
+                    onclick="navigateTo('homeSection', this)">
+
                     <span>⌂</span> Home
+
                 </button>
 
-                <button class="nav-button"
-                        data-section="locationSection"
-                        onclick="navigateTo('locationSection', this)">
+
+                <!-- LOCATION -->
+
+                <button
+                    class="nav-button"
+                    data-section="locationSection"
+                    onclick="navigateTo('locationSection', this)">
+
                     <span>📍</span> Location
+
                 </button>
 
-                <button class="nav-button"
-                        data-section="contactsSection"
-                        onclick="navigateTo('contactsSection', this)">
+
+                <!-- TRUSTED CONTACTS -->
+
+                <button
+                    class="nav-button"
+                    data-section="contactsSection"
+                    onclick="navigateTo('contactsSection', this)">
+
                     <span>☎</span> Trusted Contacts
+
                 </button>
 
-                <button class="nav-button"
-                        data-section="policeSection"
-                        onclick="navigateTo('policeSection', this)">
+
+                <!-- POLICE STATIONS -->
+
+                <button
+                    class="nav-button"
+                    data-section="policeSection"
+                    onclick="navigateTo('policeSection', this)">
+
                     <span>🚔</span> Police Stations
+
                 </button>
 
-                <button class="nav-button"
-                        data-section="aiSection"
-                        onclick="navigateTo('aiSection', this)">
+
+                <!-- AI ASSISTANT -->
+
+                <button
+                    class="nav-button"
+                    data-section="aiSection"
+                    onclick="navigateTo('aiSection', this)">
+
                     <span>✦</span> AI Assistant
-                </button>
-                <button  type="button"
-                class="complaint-nav-btn"
-                onclick="showSection('civicComplaints')">
 
-                    <span>📢</span>
-                      Complaint
-                      </button>
+                </button>
+
+
+                <!-- NEW: CIVIC COMPLAINTS -->
+
+                <button
+                    class="nav-button"
+                    data-section="civicComplaints"
+                    onclick="navigateTo('civicComplaints', this)">
+
+                    <span>📢</span> Complaints
+
+                </button>
 
             </nav>
 
             <div class="sidebar-bottom">
-                <button class="nav-button signout-button"
-                        onclick="signOut()">
+
+                <button
+                    class="nav-button signout-button"
+                    onclick="signOut()">
+
                     <span>↪</span> Sign Out
+
                 </button>
+
             </div>
 
         </aside>
 
 
+        <!-- ======================================
+             DASHBOARD CONTENT
+        ======================================= -->
+
         <main class="dashboard-content">
 
             <header class="dashboard-header">
+
                 <div>
-                    <p class="eyebrow">YOUR PERSONAL SAFETY SPACE</p>
-                    <h1 id="dashboardGreeting">Welcome to SafeHer</h1>
+
+                    <p class="eyebrow">
+                        YOUR PERSONAL SAFETY SPACE
+                    </p>
+
+                    <h1 id="dashboardGreeting">
+                        Welcome to SafeHer
+                    </h1>
+
                 </div>
 
-                <span class="status-pill">● Safety Dashboard</span>
+                <span class="status-pill">
+                    ● Safety Dashboard
+                </span>
+
             </header>
 
 
-            <!-- HOME -->
+            <!-- ======================================
+                 HOME SECTION
+            ======================================= -->
+
             <section id="homeSection" class="dashboard-section">
 
                 <div class="welcome-card">
+
                     <div>
-                        <p class="eyebrow">STAY SAFE, STAY CONNECTED</p>
+
+                        <p class="eyebrow">
+                            STAY SAFE, STAY CONNECTED
+                        </p>
+
                         <h2>Your Safety, Your Priority.</h2>
+
                         <p>
                             Access your safety tools and emergency
                             information from one place.
                         </p>
+
                     </div>
 
                     <span class="welcome-shield">🛡️</span>
+
                 </div>
+
 
                 <div class="sos-card">
+
                     <div>
-                        <p class="eyebrow">EMERGENCY ASSISTANCE</p>
+
+                        <p class="eyebrow">
+                            EMERGENCY ASSISTANCE
+                        </p>
+
                         <h2>Need Emergency Help?</h2>
-                        <p>Contact emergency services when you need help.</p>
+
+                        <p>
+                            Contact emergency services when you need help.
+                        </p>
+
                     </div>
 
-                    <a class="sos-button" href="tel:112">SOS</a>
+                    <a class="sos-button" href="tel:112">
+                        SOS
+                    </a>
+
                 </div>
+
 
                 <h2 class="section-heading">Quick Access</h2>
 
                 <div class="quick-grid">
 
-                    <button class="quick-card"
-                            onclick="navigateTo('locationSection')">
+                    <button
+                        class="quick-card"
+                        onclick="navigateTo('locationSection')">
+
                         <span>📍</span>
+
                         <h3>My Location</h3>
+
                         <p>View your current location.</p>
+
                     </button>
 
-                    <button class="quick-card"
-                            onclick="navigateTo('contactsSection')">
+
+                    <button
+                        class="quick-card"
+                        onclick="navigateTo('contactsSection')">
+
                         <span>☎</span>
+
                         <h3>Trusted Contacts</h3>
+
                         <p>Manage your emergency contacts.</p>
+
                     </button>
 
-                    <button class="quick-card"
-                            onclick="navigateTo('policeSection')">
+
+                    <button
+                        class="quick-card"
+                        onclick="navigateTo('policeSection')">
+
                         <span>🚔</span>
+
                         <h3>Police Stations</h3>
+
                         <p>Find nearby police stations.</p>
+
                     </button>
 
-                    <button class="quick-card"
-                            onclick="navigateTo('aiSection')">
+
+                    <button
+                        class="quick-card"
+                        onclick="navigateTo('aiSection')">
+
                         <span>✦</span>
+
                         <h3>AI Assistant</h3>
+
                         <p>Get general safety guidance.</p>
+
+                    </button>
+
+
+                    <!-- NEW: COMPLAINT QUICK ACCESS -->
+
+                    <button
+                        class="quick-card"
+                        onclick="navigateTo('civicComplaints')">
+
+                        <span>📢</span>
+
+                        <h3>Civic Complaints</h3>
+
+                        <p>
+                            Report local issues and track complaints.
+                        </p>
+
                     </button>
 
                 </div>
@@ -292,132 +478,332 @@
             </section>
 
 
-            <!-- LOCATION -->
-            <section id="locationSection"
-                     class="dashboard-section hidden">
+            <!-- ======================================
+                 LOCATION SECTION
+            ======================================= -->
+
+            <section
+                id="locationSection"
+                class="dashboard-section hidden">
 
                 <div class="section-card">
+
                     <p class="eyebrow">LOCATION ASSISTANCE</p>
+
                     <h2>Your Current Location</h2>
+
                     <p class="muted">
                         Allow location access to view your current position.
                     </p>
 
-                    <button class="primary-button"
-                            onclick="getLocation()">
+                    <button
+                        class="primary-button"
+                        onclick="getLocation()">
+
                         Get My Location
+
                     </button>
 
                     <p id="locationResult" class="result-text">
                         Your location has not been requested.
                     </p>
 
-                    <a id="mapLink" class="text-link hidden"
-                       target="_blank" rel="noopener noreferrer">
+                    <a
+                        id="mapLink"
+                        class="text-link hidden"
+                        target="_blank"
+                        rel="noopener noreferrer">
+
                         Open in Google Maps →
+
                     </a>
+
                 </div>
+
             </section>
 
 
-            <!-- CONTACTS -->
-            <section id="contactsSection"
-                     class="dashboard-section hidden">
+            <!-- ======================================
+                 TRUSTED CONTACTS SECTION
+            ======================================= -->
+
+            <section
+                id="contactsSection"
+                class="dashboard-section hidden">
 
                 <div class="section-card">
+
                     <p class="eyebrow">YOUR SAFETY NETWORK</p>
+
                     <h2>Trusted Contacts</h2>
+
                     <p class="muted">
                         Add people you trust for emergency assistance.
                     </p>
 
                     <form id="contactForm" class="contact-form">
-                        <input id="contactName" type="text"
-                               placeholder="Contact name" required>
 
-                        <input id="contactPhone" type="tel"
-                               placeholder="Phone number" required>
+                        <input
+                            id="contactName"
+                            type="text"
+                            placeholder="Contact name"
+                            required>
 
-                        <button class="primary-button" type="submit">
+                        <input
+                            id="contactPhone"
+                            type="tel"
+                            placeholder="Phone number"
+                            required>
+
+                        <button
+                            class="primary-button"
+                            type="submit">
+
                             + Add Contact
+
                         </button>
+
                     </form>
 
-                    <div id="contactsList" class="contact-list"></div>
+                    <div
+                        id="contactsList"
+                        class="contact-list">
+                    </div>
 
-                    <button class="primary-button full-button"
-                            onclick="sendSOSMessage()">
+                    <button
+                        class="primary-button full-button"
+                        onclick="sendSOSMessage()">
+
                         Send SOS to All Contacts
+
                     </button>
 
                     <p class="muted small-text">
                         Your messaging app will open with the emergency
                         message. Review and send it there.
                     </p>
+
                 </div>
 
             </section>
 
 
-            <!-- POLICE STATIONS -->
-            <section id="policeSection"
-                     class="dashboard-section hidden">
+            <!-- ======================================
+                 POLICE STATIONS SECTION
+            ======================================= -->
+
+            <section
+                id="policeSection"
+                class="dashboard-section hidden">
 
                 <div class="section-card">
+
                     <p class="eyebrow">EMERGENCY SERVICES</p>
+
                     <h2>Nearby Police Stations</h2>
+
                     <p class="muted">
                         Find police stations and open directions.
                     </p>
 
-                    <button class="primary-button"
-                            onclick="findPoliceStations()">
+                    <button
+                        class="primary-button"
+                        onclick="findPoliceStations()">
+
                         Find Nearby Stations
+
                     </button>
 
-                    <div id="policeResultsFull" class="result-list"></div>
+                    <div
+                        id="policeResultsFull"
+                        class="result-list">
+                    </div>
+
                 </div>
 
             </section>
 
 
-            <!-- AI ASSISTANT -->
-            <section id="aiSection"
-                     class="dashboard-section hidden">
+            <!-- ======================================
+                 AI ASSISTANT SECTION
+            ======================================= -->
+
+            <section
+                id="aiSection"
+                class="dashboard-section hidden">
 
                 <div class="section-card">
+
                     <p class="eyebrow">SAFETY GUIDANCE</p>
+
                     <h2>SafeHer AI Assistant</h2>
+
                     <p class="muted">
                         Ask a general safety-related question.
                     </p>
 
                     <div id="chatMessages" class="chat-messages">
+
                         <div class="chat-bubble assistant-message">
                             Welcome to SafeHer. How can I help you
                             with general safety information?
                         </div>
+
                     </div>
 
                     <form id="chatForm" class="chat-form">
-                        <input id="chatInput" type="text"
-                               placeholder="Type your message..."
-                               required>
 
-                        <button class="primary-button" type="submit">
+                        <input
+                            id="chatInput"
+                            type="text"
+                            placeholder="Type your message..."
+                            required>
+
+                        <button
+                            class="primary-button"
+                            type="submit">
+
                             Send
+
                         </button>
+
                     </form>
 
-                    <button class="text-button"
-                            onclick="deleteChat()">
+                    <button
+                        class="text-button"
+                        onclick="deleteChat()">
+
                         Delete Chat
+
                     </button>
 
                     <p class="demo-note">
                         This starter uses basic sample responses.
                         It is not a live emergency service.
                     </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- ======================================
+                 NEW: CIVIC COMPLAINTS SECTION
+            ======================================= -->
+
+            <section
+                id="civicComplaints"
+                class="dashboard-section hidden">
+
+                <div class="section-card">
+
+                    <p class="eyebrow">COMMUNITY SAFETY</p>
+
+                    <h2>Report a Civic Complaint</h2>
+
+                    <p class="muted">
+                        Report local issues and track their progress
+                        through the SafeHer complaint management system.
+                    </p>
+
+
+                    <!-- COMPLAINT SUBMISSION FORM -->
+
+                    <form id="civicComplaintForm">
+
+                        <label for="complaintTitle">
+                            Complaint Title
+                        </label>
+
+                        <input
+                            type="text"
+                            id="complaintTitle"
+                            placeholder="Example: Streetlight not working"
+                            required>
+
+
+                        <label for="complaintCategory">
+                            Complaint Category
+                        </label>
+
+                        <select
+                            id="complaintCategory"
+                            required>
+
+                            <option value="">
+                                Select a category
+                            </option>
+
+                            <option value="Streetlight">
+                                Streetlight Issue
+                            </option>
+
+                            <option value="Road">
+                                Road Damage
+                            </option>
+
+                            <option value="Public Safety">
+                                Public Safety
+                            </option>
+
+                            <option value="Sanitation">
+                                Sanitation
+                            </option>
+
+                            <option value="Water">
+                                Water Supply
+                            </option>
+
+                            <option value="Other">
+                                Other
+                            </option>
+
+                        </select>
+
+
+                        <label for="complaintDescription">
+                            Complaint Description
+                        </label>
+
+                        <textarea
+                            id="complaintDescription"
+                            rows="4"
+                            placeholder="Describe the issue..."
+                            required>
+                        </textarea>
+
+
+                        <label for="complaintLocation">
+                            Issue Location
+                        </label>
+
+                        <input
+                            type="text"
+                            id="complaintLocation"
+                            placeholder="Enter the location of the issue"
+                            required>
+
+
+                        <button
+                            type="submit"
+                            class="primary-button full-button">
+
+                            Submit Complaint
+
+                        </button>
+
+                    </form>
+
+
+                    <!-- COMPLAINT RESPONSE -->
+
+                    <div
+                        id="complaintMessage"
+                        class="result-text"
+                        role="status"
+                        aria-live="polite">
+                    </div>
+
                 </div>
 
             </section>
@@ -425,16 +811,21 @@
         </main>
 
     </section>
+
+
+    <!-- ======================================
+         JAVASCRIPT
+    ======================================= -->
+
     <script src="script.js"></script>
 
-<script
-    src="https://accounts.google.com/gsi/client"
-    async
-    defer
-    onload="initializeGoogleSignIn()">
-</script>
+    <script
+        src="https://accounts.google.com/gsi/client"
+        async
+        defer
+        onload="initializeGoogleSignIn()">
+    </script>
 
 </body>
-</html>
 
-    
+</html>
