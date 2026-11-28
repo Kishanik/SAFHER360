@@ -713,27 +713,51 @@ window.navigateTo = function (sectionId, clickedButton) {
 const CIVIC_COMPLAINT_API =
     "https://script.google.com/macros/s/AKfycby02oA-2x9kezkH-oxY8hy4CFDcCP7gY7jWdohLXImQAR34lLqS2v_Ba50XHzS9kwEkvw/exec";
 
-document.addEventListener("DOMContentLoaded", function () {
-
+function initializeCivicComplaintForm() {
     const form = document.getElementById("civicComplaintForm");
 
-    if (!form) return;
+    if (!form) {
+        console.warn("SafeHer: civicComplaintForm was not found.");
+        return;
+    }
+
+    // Prevent attaching the submit handler more than once.
+    if (form.dataset.initialized === "true") return;
+    form.dataset.initialized = "true";
 
     form.addEventListener("submit", async function (event) {
-
         event.preventDefault();
 
         const message = document.getElementById("complaintMessage");
-        const submitButton = form.querySelector(
-            'button[type="submit"]'
-        );
+        const submitButton = form.querySelector('button[type="submit"]');
+
+        const titleInput = document.getElementById("complaintTitle");
+        const categoryInput = document.getElementById("complaintCategory");
+        const descriptionInput = document.getElementById("complaintDescription");
+        const locationInput = document.getElementById("complaintLocation");
+
+        if (
+            !message ||
+            !submitButton ||
+            !titleInput ||
+            !categoryInput ||
+            !descriptionInput ||
+            !locationInput
+        ) {
+            console.error("SafeHer: one or more complaint form elements are missing.");
+            if (message) {
+                message.textContent =
+                    "The complaint form is incomplete. Please refresh the page.";
+            }
+            return;
+        }
 
         const data = {
             action: "submit",
-            title: document.getElementById("complaintTitle").value.trim(),
-            category: document.getElementById("complaintCategory").value,
-            description: document.getElementById("complaintDescription").value.trim(),
-            location: document.getElementById("complaintLocation").value.trim()
+            title: titleInput.value.trim(),
+            category: categoryInput.value,
+            description: descriptionInput.value.trim(),
+            location: locationInput.value.trim()
         };
 
         if (
@@ -748,11 +772,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
         submitButton.disabled = true;
         submitButton.textContent = "Submitting...";
-
         message.textContent = "";
 
         try {
-
             const response = await fetch(CIVIC_COMPLAINT_API, {
                 method: "POST",
                 headers: {
@@ -762,37 +784,36 @@ document.addEventListener("DOMContentLoaded", function () {
             });
 
             if (!response.ok) {
-                throw new Error("Server connection failed.");
+                throw new Error("The server returned HTTP " + response.status);
             }
 
             const result = await response.json();
 
             if (!result.success) {
-                throw new Error(
-                    result.message || "Complaint submission failed."
-                );
+                throw new Error(result.message || "Complaint submission failed.");
             }
 
             message.textContent =
-                "Complaint submitted successfully! Your Complaint ID is: " +
-                result.complaintID;
+                "Complaint submitted successfully. Your Complaint ID is: " +
+                (result.complaintID || "Not provided");
 
             form.reset();
 
         } catch (error) {
-
-            console.error("SafeHer complaint error:", error);
+            console.error("SafeHer complaint submission error:", error);
 
             message.textContent =
-                "Unable to submit your complaint. Please try again.";
-
+                "Could not confirm submission. Check your Apps Script deployment and browser console, then try again.";
         } finally {
-
             submitButton.disabled = false;
             submitButton.textContent = "Submit Complaint";
-
         }
-
     });
+}
 
-});
+// Works whether this script loads before or after DOMContentLoaded.
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initializeCivicComplaintForm);
+} else {
+    initializeCivicComplaintForm();
+}
