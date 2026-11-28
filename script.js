@@ -751,24 +751,26 @@ function initializeCivicComplaintForm() {
             }
             return;
         }
+const data = {
+    action: "submit",
+    email: signedInUser.email, // Replace with your actual signed-in user variable
+    title: titleInput.value.trim(),
+    category: categoryInput.value,
+    description: descriptionInput.value.trim(),
+    location: locationInput.value.trim()
+};
 
-        const data = {
-            action: "submit",
-            title: titleInput.value.trim(),
-            category: categoryInput.value,
-            description: descriptionInput.value.trim(),
-            location: locationInput.value.trim()
-        };
-
-        if (
-            !data.title ||
-            !data.category ||
-            !data.description ||
-            !data.location
-        ) {
-            message.textContent = "Please complete all required fields.";
-            return;
-        }
+if (
+    !data.email ||
+    !data.title ||
+    !data.category ||
+    !data.description ||
+    !data.location
+) {
+    message.textContent =
+        "Please complete all required fields, including your email.";
+    return;
+}
 
         submitButton.disabled = true;
         submitButton.textContent = "Submitting...";
