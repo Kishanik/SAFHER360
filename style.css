@@ -1064,12 +1064,6 @@ a {
     color: #49324f;
     overflow-wrap: anywhere;
 }
-
-/* Keep hidden pages and sections hidden */
-.hidden {
-    display: none !important;
-}
-
 @media (max-width: 600px) {
     #civicComplaints .section-card {
         padding: 18px;
