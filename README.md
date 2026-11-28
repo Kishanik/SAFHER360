@@ -72,5 +72,5 @@ SafeHer was created as a student project to explore how web technologies can bri
 
 **Built as a student project with the goal of making safety resources easier to access.**
 
-👨‍💻 https://github.com/balasubramani4690-stack(RESEARCH ANALYST)
+👨‍💻 https://github.com/balasubramani4690-stack (RESEARCH ANALYST)
 👨‍💻 https://github.com/Kishanik (DEVELOPER)
