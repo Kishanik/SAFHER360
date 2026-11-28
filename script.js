@@ -216,53 +216,46 @@ function handleGoogleSignIn(response) {
     authForm.action = APPS_SCRIPT_URL;
     authForm.submit();
 }
-
-
 // ==========================================
 // RECEIVE RESULT FROM APPS SCRIPT
 // ==========================================
 
 window.addEventListener("message", function (event) {
-    const iframe =
-        document.getElementById("safeherAuthFrame");
-
-    const status =
-        document.getElementById("googleSignInStatus");
+    const status = document.getElementById("googleSignInStatus");
 
     // Diagnostic information only.
-    // Do not log the Google credential or other private account data.
+    // Do not log credentials or other private account data.
     console.log("SafeHer: message event received.");
     console.log("SafeHer: message origin:", event.origin);
 
-    if (!iframe) {
-        console.error("SafeHer: authentication iframe was not found.");
-        return;
+    // Accept only HTTPS messages from an Apps Script Google host.
+    let isAppsScriptOrigin = false;
+
+    try {
+        const messageUrl = new URL(event.origin);
+
+        isAppsScriptOrigin =
+            messageUrl.protocol === "https:" &&
+            messageUrl.hostname.endsWith("-script.googleusercontent.com");
+    } catch (error) {
+        isAppsScriptOrigin = false;
     }
 
-    console.log(
-        "SafeHer: message came from the authentication iframe:",
-        event.source === iframe.contentWindow
-    );
-
-    console.log(
-        "SafeHer: message has expected prefix:",
-        typeof event.data === "string" &&
-        event.data.startsWith("SAFEHER_RESULT:")
-    );
-
-    // Keep this source check in place.
-    if (event.source !== iframe.contentWindow) {
+    if (!isAppsScriptOrigin) {
         console.warn(
-            "SafeHer: ignoring message because its source is not the authentication iframe."
+            "SafeHer: ignoring message from an unexpected origin."
         );
         return;
     }
 
+    // Ignore messages that do not use SafeHer's expected format.
     if (
         typeof event.data !== "string" ||
         !event.data.startsWith("SAFEHER_RESULT:")
     ) {
-        console.warn("SafeHer: ignoring message with an unexpected format.");
+        console.warn(
+            "SafeHer: ignoring message with an unexpected format."
+        );
         return;
     }
 
@@ -270,8 +263,8 @@ window.addEventListener("message", function (event) {
         const encoded =
             event.data.substring("SAFEHER_RESULT:".length);
 
-        // Decode the Base64 data as UTF-8.
-        // This supports names and messages containing non-English characters.
+        // Decode Base64 as UTF-8 so names and messages can contain
+        // Tamil or other non-English characters.
         const binaryString = atob(encoded);
 
         const bytes = Uint8Array.from(
@@ -305,7 +298,7 @@ window.addEventListener("message", function (event) {
 
         if (greeting) {
             greeting.textContent =
-                "Welcome to SafeHer, " + result.name;
+                "Welcome to SafeHer, " + (result.name || "User");
         }
 
         if (status) {
@@ -314,6 +307,7 @@ window.addEventListener("message", function (event) {
                 : "Signed in, but the confirmation email could not be sent.";
         }
 
+        // Open the dashboard after successful verification.
         showPage("dashboardPage");
 
     } catch (error) {
@@ -321,12 +315,10 @@ window.addEventListener("message", function (event) {
 
         if (status) {
             status.textContent =
-                "Could not complete sign-in. Please try again.";
+                "Something went wrong while verifying your sign-in. Please try again.";
         }
     }
 });
-
-
 // ==========================================
 // SIGN OUT
 // ==========================================
