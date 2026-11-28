@@ -12,6 +12,9 @@ const GOOGLE_CLIENT_ID =
 const APPS_SCRIPT_URL =
     "https://script.google.com/macros/s/AKfycbxFVZa0gP7qCb9k9u6hxCp-EfnSAq7IylEQYutC9SsE1FIoGyUsdDqqLkUTefjyotoc3Q/exec";
 
+// Email returned by the verified Google sign-in response.
+let currentUserEmail = "";
+
 
 // ==========================================
 // INTRO PAGE
@@ -216,6 +219,8 @@ function handleGoogleSignIn(response) {
     authForm.action = APPS_SCRIPT_URL;
     authForm.submit();
 }
+
+
 // ==========================================
 // RECEIVE RESULT FROM APPS SCRIPT
 // ==========================================
@@ -293,6 +298,9 @@ window.addEventListener("message", function (event) {
             return;
         }
 
+        // Keep the verified email for complaint submission and tracking.
+        currentUserEmail = String(result.email || "").trim();
+
         const greeting =
             document.getElementById("dashboardGreeting");
 
@@ -319,6 +327,8 @@ window.addEventListener("message", function (event) {
         }
     }
 });
+
+
 // ==========================================
 // SIGN OUT
 // ==========================================
@@ -331,6 +341,7 @@ function signOut() {
         return;
     }
 
+    currentUserEmail = "";
     showPage("authPage");
 
     alert("You have returned to the login screen.");
@@ -664,6 +675,8 @@ function deleteChat() {
         "assistant-message"
     );
 }
+
+
 // ==========================================
 // DASHBOARD NAVIGATION
 // ==========================================
@@ -706,6 +719,7 @@ window.navigateTo = function (sectionId, clickedButton) {
     }
 };
 
+
 /* ==========================================
    SAFEHER - CIVIC COMPLAINT SUBMISSION
    ========================================== */
@@ -745,32 +759,35 @@ function initializeCivicComplaintForm() {
             !locationInput
         ) {
             console.error("SafeHer: one or more complaint form elements are missing.");
+
             if (message) {
                 message.textContent =
                     "The complaint form is incomplete. Please refresh the page.";
             }
+
             return;
         }
-const data = {
-    action: "submit",
-    email: signedInUser.email, // Replace with your actual signed-in user variable
-    title: titleInput.value.trim(),
-    category: categoryInput.value,
-    description: descriptionInput.value.trim(),
-    location: locationInput.value.trim()
-};
 
-if (
-    !data.email ||
-    !data.title ||
-    !data.category ||
-    !data.description ||
-    !data.location
-) {
-    message.textContent =
-        "Please complete all required fields, including your email.";
-    return;
-}
+        const data = {
+            action: "submit",
+            email: currentUserEmail,
+            title: titleInput.value.trim(),
+            category: categoryInput.value,
+            description: descriptionInput.value.trim(),
+            location: locationInput.value.trim()
+        };
+
+        if (
+            !data.email ||
+            !data.title ||
+            !data.category ||
+            !data.description ||
+            !data.location
+        ) {
+            message.textContent =
+                "Please sign in again and complete all required complaint fields.";
+            return;
+        }
 
         submitButton.disabled = true;
         submitButton.textContent = "Submitting...";
@@ -819,90 +836,93 @@ if (document.readyState === "loading") {
 } else {
     initializeCivicComplaintForm();
 }
+
+
 // ==========================================
 // SAFEHER - TRACK COMPLAINT
 // ==========================================
 
 const trackComplaintForm =
-  document.getElementById("trackComplaintForm");
+    document.getElementById("trackComplaintForm");
 
 if (trackComplaintForm) {
-  trackComplaintForm.addEventListener("submit", async function (event) {
-    event.preventDefault();
+    trackComplaintForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
 
-    const message = document.getElementById("trackComplaintMessage");
-    const result = document.getElementById("trackComplaintResult");
+        const message = document.getElementById("trackComplaintMessage");
+        const result = document.getElementById("trackComplaintResult");
 
-    message.textContent = "Searching for your complaint...";
-    result.classList.add("hidden");
+        message.textContent = "Searching for your complaint...";
+        result.classList.add("hidden");
 
-    const complaintID =
-      document.getElementById("trackComplaintID").value.trim();
+        const complaintID =
+            document.getElementById("trackComplaintID").value.trim();
 
-    const email =
-      document.getElementById("trackComplaintEmail").value.trim();
+        const email =
+            document.getElementById("trackComplaintEmail").value.trim();
 
-    try {
-      const response = await fetch(CIVIC_COMPLAINT_API, {
-        method: "POST",
-        headers: {
-          "Content-Type": "text/plain;charset=utf-8"
-        },
-        body: JSON.stringify({
-          action: "track",
-          complaintID: complaintID,
-          email: email
-        })
-      });
+        try {
+            const response = await fetch(CIVIC_COMPLAINT_API, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "text/plain;charset=utf-8"
+                },
+                body: JSON.stringify({
+                    action: "track",
+                    complaintID: complaintID,
+                    email: email
+                })
+            });
 
-      const data = await response.json();
+            const data = await response.json();
 
-      if (!data.success) {
-        message.textContent =
-          data.message || "Complaint could not be found.";
-        return;
-      }
+            if (!data.success) {
+                message.textContent =
+                    data.message || "Complaint could not be found.";
+                return;
+            }
 
-      const complaint = data.complaint;
+            const complaint = data.complaint;
 
-      document.getElementById("trackResultID").textContent =
-        complaint.complaintID || "";
+            document.getElementById("trackResultID").textContent =
+                complaint.complaintID || "";
 
-      document.getElementById("trackResultTitle").textContent =
-        complaint.title || "";
+            document.getElementById("trackResultTitle").textContent =
+                complaint.title || "";
 
-      document.getElementById("trackResultDepartment").textContent =
-        complaint.department || "Not assigned";
+            document.getElementById("trackResultDepartment").textContent =
+                complaint.department || "Not assigned";
 
-      document.getElementById("trackResultStatus").textContent =
-        complaint.status || "Submitted";
+            document.getElementById("trackResultStatus").textContent =
+                complaint.status || "Submitted";
 
-      document.getElementById("trackResultSubmitted").textContent =
-        formatTrackingDate(complaint.submittedAt);
+            document.getElementById("trackResultSubmitted").textContent =
+                formatTrackingDate(complaint.submittedAt);
 
-      document.getElementById("trackResultUpdated").textContent =
-        formatTrackingDate(complaint.updatedAt);
+            document.getElementById("trackResultUpdated").textContent =
+                formatTrackingDate(complaint.updatedAt);
 
-      document.getElementById("trackResultDeadline").textContent =
-        formatTrackingDate(complaint.resolutionDeadline);
+            document.getElementById("trackResultDeadline").textContent =
+                formatTrackingDate(complaint.resolutionDeadline);
 
-      result.classList.remove("hidden");
-      message.textContent = "";
+            result.classList.remove("hidden");
+            message.textContent = "";
 
-    } catch (error) {
-      console.error("SafeHer tracking error:", error);
-      message.textContent =
-        "Unable to track the complaint right now. Please try again.";
-    }
-  });
+        } catch (error) {
+            console.error("SafeHer tracking error:", error);
+
+            message.textContent =
+                "Unable to track the complaint right now. Please try again.";
+        }
+    });
 }
 
 function formatTrackingDate(value) {
-  if (!value) return "Not available";
+    if (!value) return "Not available";
 
-  const date = new Date(value);
+    const date = new Date(value);
 
-  if (isNaN(date.getTime())) return "Not available";
+    if (isNaN(date.getTime())) return "Not available";
 
-  return date.toLocaleString();
+    return date.toLocaleString();
 }
