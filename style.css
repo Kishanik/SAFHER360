@@ -988,3 +988,25 @@ a {
     display: flex;
     justify-content: center;
 }
+/* SAFEHER COMPLAINT BUTTON */
+
+.complaint-nav-btn {
+    background: linear-gradient(135deg, #ec4899, #be185d);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 12px 22px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 12px rgba(190, 24, 93, 0.2);
+    transition: 0.3s ease;
+}
+
+.complaint-nav-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(190, 24, 93, 0.3);
+}
