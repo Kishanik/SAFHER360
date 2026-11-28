@@ -1,4 +1,4 @@
-current// ==========================================
+// ==========================================
 // SAFEHER - MAIN JAVASCRIPT
 // ==========================================
 
@@ -300,6 +300,13 @@ window.addEventListener("message", function (event) {
 
         // Keep the verified email for complaint submission and tracking.
         currentUserEmail = String(result.email || "").trim();
+        if (!currentUserEmail) {
+    if (status) {
+        status.textContent =
+            "Sign-in succeeded, but the account email was not received. Please sign in again.";
+    }
+    return;
+}
 
         const greeting =
             document.getElementById("dashboardGreeting");
