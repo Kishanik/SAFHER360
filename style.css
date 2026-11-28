@@ -988,25 +988,94 @@ a {
     display: flex;
     justify-content: center;
 }
-/* SAFEHER COMPLAINT BUTTON */
+/* ==========================================
+   CIVIC COMPLAINT FORM
+   ========================================== */
 
-.complaint-nav-btn {
-    background: linear-gradient(135deg, #ec4899, #be185d);
-    color: white;
-    border: none;
-    border-radius: 12px;
-    padding: 12px 22px;
-    font-size: 15px;
-    font-weight: 600;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    box-shadow: 0 4px 12px rgba(190, 24, 93, 0.2);
-    transition: 0.3s ease;
+#civicComplaints .section-card {
+    background: #fff;
+    border: 1px solid #eadcf0;
+    border-radius: 18px;
+    padding: 24px;
+    box-shadow: 0 8px 24px rgba(90, 45, 110, 0.08);
 }
 
-.complaint-nav-btn:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(190, 24, 93, 0.3);
+#civicComplaintForm {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+#civicComplaintForm label {
+    display: block;
+    margin-bottom: 7px;
+    color: #49324f;
+    font-weight: 600;
+}
+
+#civicComplaintForm input,
+#civicComplaintForm select,
+#civicComplaintForm textarea {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #ddcce5;
+    border-radius: 10px;
+    background: #fff;
+    color: #34243b;
+    font: inherit;
+}
+
+#civicComplaintForm input:focus,
+#civicComplaintForm select:focus,
+#civicComplaintForm textarea:focus {
+    outline: 2px solid #c69bd8;
+    border-color: #8b5aa5;
+}
+
+#civicComplaintForm textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+#civicComplaintForm button[type="submit"] {
+    align-self: flex-start;
+    padding: 12px 22px;
+    border: 0;
+    border-radius: 10px;
+    background: #80509a;
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#civicComplaintForm button[type="submit"]:hover {
+    background: #673d80;
+}
+
+#civicComplaintForm button[type="submit"]:disabled {
+    opacity: 0.65;
+    cursor: wait;
+}
+
+#complaintMessage {
+    margin-top: 14px;
+    color: #49324f;
+    overflow-wrap: anywhere;
+}
+
+/* Keep hidden pages and sections hidden */
+.hidden {
+    display: none !important;
+}
+
+@media (max-width: 600px) {
+    #civicComplaints .section-card {
+        padding: 18px;
+    }
+
+    #civicComplaintForm button[type="submit"] {
+        width: 100%;
+    }
 }
