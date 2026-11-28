@@ -705,3 +705,94 @@ window.navigateTo = function (sectionId, clickedButton) {
         dashboardContent.scrollTop = 0;
     }
 };
+
+/* ==========================================
+   SAFEHER - CIVIC COMPLAINT SUBMISSION
+   ========================================== */
+
+const CIVIC_COMPLAINT_API =
+    "https://script.google.com/macros/s/AKfycby02oA-2x9kezkH-oxY8hy4CFDcCP7gY7jWdohLXImQAR34lLqS2v_Ba50XHzS9kwEkvw/exec";
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const form = document.getElementById("civicComplaintForm");
+
+    if (!form) return;
+
+    form.addEventListener("submit", async function (event) {
+
+        event.preventDefault();
+
+        const message = document.getElementById("complaintMessage");
+        const submitButton = form.querySelector(
+            'button[type="submit"]'
+        );
+
+        const data = {
+            action: "submit",
+            title: document.getElementById("complaintTitle").value.trim(),
+            category: document.getElementById("complaintCategory").value,
+            description: document.getElementById("complaintDescription").value.trim(),
+            location: document.getElementById("complaintLocation").value.trim()
+        };
+
+        if (
+            !data.title ||
+            !data.category ||
+            !data.description ||
+            !data.location
+        ) {
+            message.textContent = "Please complete all required fields.";
+            return;
+        }
+
+        submitButton.disabled = true;
+        submitButton.textContent = "Submitting...";
+
+        message.textContent = "";
+
+        try {
+
+            const response = await fetch(CIVIC_COMPLAINT_API, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "text/plain;charset=utf-8"
+                },
+                body: JSON.stringify(data)
+            });
+
+            if (!response.ok) {
+                throw new Error("Server connection failed.");
+            }
+
+            const result = await response.json();
+
+            if (!result.success) {
+                throw new Error(
+                    result.message || "Complaint submission failed."
+                );
+            }
+
+            message.textContent =
+                "Complaint submitted successfully! Your Complaint ID is: " +
+                result.complaintID;
+
+            form.reset();
+
+        } catch (error) {
+
+            console.error("SafeHer complaint error:", error);
+
+            message.textContent =
+                "Unable to submit your complaint. Please try again.";
+
+        } finally {
+
+            submitButton.disabled = false;
+            submitButton.textContent = "Submit Complaint";
+
+        }
+
+    });
+
+});
