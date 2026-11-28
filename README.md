@@ -7,19 +7,23 @@
 
 ## Features
 
+- Bilingual Interface: English and Tamil language options.
 - Google Sign-In: Sign in using a Google account.
 - Safety Dashboard: Access the website’s safety tools from one place.
 - Location Access:View your current location when location permission is granted.
 - Trusted Contacts: Save and access trusted-contact details.
 - Emergency Support: Quick access to emergency contact options.
-- Bilingual Interface: English and Tamil language options.
-- Safety Guidance:Access general safety information and guidance.
+- Complaint Submission: Submit a complaint with relevant details such as title, category, description, and location.
+- Complaint Tracking: Track a submitted complaint using its complaint ID and registered email address.
+- AI Assistant
   
 ## Technology Stack
 
 - HTML
 - CSS
 - JavaScript
+- Google Apps Script
+- Google Sheets
 - Google Identity Services for sign-in
 - GitHub Pages for hosting
 
