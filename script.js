@@ -664,3 +664,44 @@ function deleteChat() {
         "assistant-message"
     );
 }
+// ==========================================
+// DASHBOARD NAVIGATION
+// ==========================================
+
+window.navigateTo = function (sectionId, clickedButton) {
+    const dashboard = document.getElementById("dashboardPage");
+    const targetSection = document.getElementById(sectionId);
+
+    if (!dashboard || !targetSection) {
+        console.error("SafeHer: dashboard section not found:", sectionId);
+        return;
+    }
+
+    // Show the dashboard if it is currently hidden.
+    dashboard.classList.remove("hidden");
+
+    // Hide all dashboard sections.
+    document.querySelectorAll(".dashboard-section").forEach(function (section) {
+        section.classList.add("hidden");
+    });
+
+    // Show the selected section.
+    targetSection.classList.remove("hidden");
+
+    // Update the selected sidebar button.
+    document.querySelectorAll(".side-navigation .nav-button").forEach(
+        function (button) {
+            button.classList.toggle(
+                "active",
+                button.dataset.section === sectionId
+            );
+        }
+    );
+
+    // Scroll the dashboard content back to the top.
+    const dashboardContent = document.querySelector(".dashboard-content");
+
+    if (dashboardContent) {
+        dashboardContent.scrollTop = 0;
+    }
+};
