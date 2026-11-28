@@ -10,7 +10,7 @@ const GOOGLE_CLIENT_ID =
     "1019689067917-m34cepuh2ddl59cdf3hq53f5j05ij5v7.apps.googleusercontent.com";
 
 const APPS_SCRIPT_URL =
-    "https://script.google.com/macros/s/AKfycbwUsrw6Wyf09PQwHWcUbYE0OEcR5fxYT3nv4A6gvl-0wkR4xZU89NwkE0gyMTzZfwxXfg/exec";
+    "https://script.google.com/macros/s/AKfycbxFVZa0gP7qCb9k9u6hxCp-EfnSAq7IylEQYutC9SsE1FIoGyUsdDqqLkUTefjyotoc3Q/exec";
 
 
 // ==========================================
