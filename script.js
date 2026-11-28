@@ -226,7 +226,35 @@ window.addEventListener("message", function (event) {
     const iframe =
         document.getElementById("safeherAuthFrame");
 
-    if (!iframe || event.source !== iframe.contentWindow) {
+    const status =
+        document.getElementById("googleSignInStatus");
+
+    // Diagnostic information only.
+    // Do not log the Google credential or other private account data.
+    console.log("SafeHer: message event received.");
+    console.log("SafeHer: message origin:", event.origin);
+
+    if (!iframe) {
+        console.error("SafeHer: authentication iframe was not found.");
+        return;
+    }
+
+    console.log(
+        "SafeHer: message came from the authentication iframe:",
+        event.source === iframe.contentWindow
+    );
+
+    console.log(
+        "SafeHer: message has expected prefix:",
+        typeof event.data === "string" &&
+        event.data.startsWith("SAFEHER_RESULT:")
+    );
+
+    // Keep this source check in place.
+    if (event.source !== iframe.contentWindow) {
+        console.warn(
+            "SafeHer: ignoring message because its source is not the authentication iframe."
+        );
         return;
     }
 
@@ -234,22 +262,36 @@ window.addEventListener("message", function (event) {
         typeof event.data !== "string" ||
         !event.data.startsWith("SAFEHER_RESULT:")
     ) {
+        console.warn("SafeHer: ignoring message with an unexpected format.");
         return;
     }
-
-    const status =
-        document.getElementById("googleSignInStatus");
 
     try {
         const encoded =
             event.data.substring("SAFEHER_RESULT:".length);
 
-        const decoded =
-            decodeURIComponent(escape(atob(encoded)));
+        // Decode the Base64 data as UTF-8.
+        // This supports names and messages containing non-English characters.
+        const binaryString = atob(encoded);
 
+        const bytes = Uint8Array.from(
+            binaryString,
+            function (character) {
+                return character.charCodeAt(0);
+            }
+        );
+
+        const decoded = new TextDecoder("utf-8").decode(bytes);
         const result = JSON.parse(decoded);
 
+        console.log("SafeHer: Apps Script response parsed.");
+        console.log("SafeHer: sign-in successful:", result.success);
+
         if (!result.success) {
+            console.error(
+                "SafeHer: Apps Script reported that verification failed."
+            );
+
             if (status) {
                 status.textContent =
                     "Sign-in could not be verified. Please try again.";
@@ -275,7 +317,7 @@ window.addEventListener("message", function (event) {
         showPage("dashboardPage");
 
     } catch (error) {
-        console.error("Sign-in result error:", error);
+        console.error("SafeHer: sign-in result error:", error);
 
         if (status) {
             status.textContent =
