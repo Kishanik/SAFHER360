@@ -1075,26 +1075,24 @@ a {
 }
 /* ==========================================
    SAFEHER - TRACK COMPLAINT
+   Keep existing website colours
 ========================================== */
 
 #trackComplaintSection .section-card {
+    width: 100%;
     max-width: 680px;
+    box-sizing: border-box;
     margin: 24px auto;
-    padding: 30px;
-    background: #ffffff;
-    border: 1px solid #e7dcf4;
-    border-radius: 22px;
-    box-shadow: 0 8px 28px rgba(91, 54, 130, 0.08);
+    padding: 28px;
+    border-radius: 20px;
 }
 
 #trackComplaintSection h2 {
-    color: #4b286d;
-    font-size: 26px;
     margin-bottom: 10px;
+    font-size: 26px;
 }
 
 #trackComplaintSection p {
-    color: #71677d;
     line-height: 1.6;
 }
 
@@ -1106,62 +1104,42 @@ a {
 }
 
 #trackComplaintForm label {
-    color: #4b286d;
-    font-weight: 600;
     font-size: 14px;
+    font-weight: 600;
 }
 
 #trackComplaintForm input {
     width: 100%;
     box-sizing: border-box;
     padding: 14px 16px;
-    border: 1px solid #d9c8ec;
+    border: 1px solid currentColor;
     border-radius: 12px;
-    background: #fcfaff;
-    color: #342044;
     font: inherit;
-    outline: none;
-    transition: border-color 0.2s, box-shadow 0.2s;
-}
-
-#trackComplaintForm input:focus {
-    border-color: #8654b8;
-    box-shadow: 0 0 0 3px rgba(134, 84, 184, 0.13);
 }
 
 #trackComplaintForm button {
+    width: 100%;
     margin-top: 8px;
     padding: 14px 20px;
     border: none;
     border-radius: 12px;
-    background: #7442a6;
-    color: #ffffff;
     font: inherit;
     font-weight: 600;
     cursor: pointer;
-    transition: background 0.2s, transform 0.2s;
-}
-
-#trackComplaintForm button:hover {
-    background: #5b2f89;
-    transform: translateY(-1px);
 }
 
 #trackComplaintMessage {
     margin-top: 18px;
-    font-weight: 500;
 }
 
 #trackComplaintResult {
     margin-top: 24px;
     padding: 22px;
-    background: #faf6ff;
-    border: 1px solid #e6d8f5;
+    border: 1px solid currentColor;
     border-radius: 16px;
 }
 
 #trackComplaintResult h3 {
-    color: #4b286d;
     margin-top: 0;
     margin-bottom: 16px;
 }
@@ -1171,14 +1149,10 @@ a {
     overflow-wrap: anywhere;
 }
 
-#trackComplaintResult strong {
-    color: #4b286d;
-}
-
 @media (max-width: 600px) {
     #trackComplaintSection .section-card {
-        padding: 20px;
-        margin: 16px 8px;
+        padding: 18px;
+        margin: 16px auto;
     }
 
     #trackComplaintSection h2 {
