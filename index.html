@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -16,7 +15,6 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap"
         rel="stylesheet">
-
 </head>
 
 <body>
@@ -235,79 +233,56 @@
 
             <nav class="side-navigation">
 
-                <!-- HOME -->
-
                 <button
                     class="nav-button active"
                     data-section="homeSection"
                     onclick="navigateTo('homeSection', this)">
-
                     <span>⌂</span> Home
-
                 </button>
-
-
-                <!-- LOCATION -->
 
                 <button
                     class="nav-button"
                     data-section="locationSection"
                     onclick="navigateTo('locationSection', this)">
-
                     <span>📍</span> Location
-
                 </button>
-
-
-                <!-- TRUSTED CONTACTS -->
 
                 <button
                     class="nav-button"
                     data-section="contactsSection"
                     onclick="navigateTo('contactsSection', this)">
-
                     <span>☎</span> Trusted Contacts
-
                 </button>
-
-
-                <!-- POLICE STATIONS -->
 
                 <button
                     class="nav-button"
                     data-section="policeSection"
                     onclick="navigateTo('policeSection', this)">
-
                     <span>🚔</span> Police Stations
-
                 </button>
-
-
-                <!-- AI ASSISTANT -->
 
                 <button
                     class="nav-button"
                     data-section="aiSection"
                     onclick="navigateTo('aiSection', this)">
-
                     <span>✦</span> AI Assistant
-
                 </button>
-
-
-                <!-- NEW: CIVIC COMPLAINTS -->
 
                 <button
                     class="nav-button"
                     data-section="civicComplaints"
                     onclick="navigateTo('civicComplaints', this)">
-
                     <span>📢</span> Complaints
-
                 </button>
-                <button type="button" onclick="navigateTo('trackComplaintSection')">
-  Track Complaint
-</button>
+
+                <!-- TRACK COMPLAINT NAVIGATION -->
+
+                <button
+                    class="nav-button"
+                    data-section="trackComplaintSection"
+                    onclick="navigateTo('trackComplaintSection', this)">
+                    <span>🔎</span> Track Complaint
+                </button>
 
             </nav>
 
@@ -316,9 +291,7 @@
                 <button
                     class="nav-button signout-button"
                     onclick="signOut()">
-
                     <span>↪</span> Sign Out
-
                 </button>
 
             </div>
@@ -335,7 +308,6 @@
             <header class="dashboard-header">
 
                 <div>
-
                     <p class="eyebrow">
                         YOUR PERSONAL SAFETY SPACE
                     </p>
@@ -343,7 +315,6 @@
                     <h1 id="dashboardGreeting">
                         Welcome to SafeHer
                     </h1>
-
                 </div>
 
                 <span class="status-pill">
@@ -362,7 +333,6 @@
                 <div class="welcome-card">
 
                     <div>
-
                         <p class="eyebrow">
                             STAY SAFE, STAY CONNECTED
                         </p>
@@ -373,18 +343,15 @@
                             Access your safety tools and emergency
                             information from one place.
                         </p>
-
                     </div>
 
                     <span class="welcome-shield">🛡️</span>
 
                 </div>
 
-
                 <div class="sos-card">
 
                     <div>
-
                         <p class="eyebrow">
                             EMERGENCY ASSISTANCE
                         </p>
@@ -394,7 +361,6 @@
                         <p>
                             Contact emergency services when you need help.
                         </p>
-
                     </div>
 
                     <a class="sos-button" href="tel:112">
@@ -403,7 +369,6 @@
 
                 </div>
 
-
                 <h2 class="section-heading">Quick Access</h2>
 
                 <div class="quick-grid">
@@ -411,69 +376,51 @@
                     <button
                         class="quick-card"
                         onclick="navigateTo('locationSection')">
-
                         <span>📍</span>
-
                         <h3>My Location</h3>
-
                         <p>View your current location.</p>
-
                     </button>
-
 
                     <button
                         class="quick-card"
                         onclick="navigateTo('contactsSection')">
-
                         <span>☎</span>
-
                         <h3>Trusted Contacts</h3>
-
                         <p>Manage your emergency contacts.</p>
-
                     </button>
-
 
                     <button
                         class="quick-card"
                         onclick="navigateTo('policeSection')">
-
                         <span>🚔</span>
-
                         <h3>Police Stations</h3>
-
                         <p>Find nearby police stations.</p>
-
                     </button>
-
 
                     <button
                         class="quick-card"
                         onclick="navigateTo('aiSection')">
-
                         <span>✦</span>
-
                         <h3>AI Assistant</h3>
-
                         <p>Get general safety guidance.</p>
-
                     </button>
-
-
-                    <!-- NEW: COMPLAINT QUICK ACCESS -->
 
                     <button
                         class="quick-card"
                         onclick="navigateTo('civicComplaints')">
-
                         <span>📢</span>
-
                         <h3>Civic Complaints</h3>
+                        <p>Report local issues.</p>
+                    </button>
 
-                        <p>
-                            Report local issues and track complaints.
-                        </p>
+                    <!-- TRACK COMPLAINT QUICK ACCESS -->
 
+                    <button
+                        class="quick-card"
+                        onclick="navigateTo('trackComplaintSection')">
+                        <span>🔎</span>
+                        <h3>Track Complaint</h3>
+                        <p>Check the progress of a submitted complaint.</p>
                     </button>
 
                 </div>
@@ -502,9 +449,7 @@
                     <button
                         class="primary-button"
                         onclick="getLocation()">
-
                         Get My Location
-
                     </button>
 
                     <p id="locationResult" class="result-text">
@@ -516,9 +461,7 @@
                         class="text-link hidden"
                         target="_blank"
                         rel="noopener noreferrer">
-
                         Open in Google Maps →
-
                     </a>
 
                 </div>
@@ -561,24 +504,17 @@
                         <button
                             class="primary-button"
                             type="submit">
-
                             + Add Contact
-
                         </button>
 
                     </form>
 
-                    <div
-                        id="contactsList"
-                        class="contact-list">
-                    </div>
+                    <div id="contactsList" class="contact-list"></div>
 
                     <button
                         class="primary-button full-button"
                         onclick="sendSOSMessage()">
-
                         Send SOS to All Contacts
-
                     </button>
 
                     <p class="muted small-text">
@@ -612,15 +548,10 @@
                     <button
                         class="primary-button"
                         onclick="findPoliceStations()">
-
                         Find Nearby Stations
-
                     </button>
 
-                    <div
-                        id="policeResultsFull"
-                        class="result-list">
-                    </div>
+                    <div id="policeResultsFull" class="result-list"></div>
 
                 </div>
 
@@ -665,9 +596,7 @@
                         <button
                             class="primary-button"
                             type="submit">
-
                             Send
-
                         </button>
 
                     </form>
@@ -675,9 +604,7 @@
                     <button
                         class="text-button"
                         onclick="deleteChat()">
-
                         Delete Chat
-
                     </button>
 
                     <p class="demo-note">
@@ -691,7 +618,7 @@
 
 
             <!-- ======================================
-                 NEW: CIVIC COMPLAINTS SECTION
+                 CIVIC COMPLAINTS SECTION
             ======================================= -->
 
             <section
@@ -709,9 +636,6 @@
                         through the SafeHer complaint management system.
                     </p>
 
-
-                    <!-- COMPLAINT SUBMISSION FORM -->
-
                     <form id="civicComplaintForm">
 
                         <label for="complaintTitle">
@@ -724,14 +648,11 @@
                             placeholder="Example: Streetlight not working"
                             required>
 
-
                         <label for="complaintCategory">
                             Complaint Category
                         </label>
 
-                        <select
-                            id="complaintCategory"
-                            required>
+                        <select id="complaintCategory" required>
 
                             <option value="">
                                 Select a category
@@ -763,7 +684,6 @@
 
                         </select>
 
-
                         <label for="complaintDescription">
                             Complaint Description
                         </label>
@@ -772,9 +692,7 @@
                             id="complaintDescription"
                             rows="4"
                             placeholder="Describe the issue..."
-                            required>
-                        </textarea>
-
+                            required></textarea>
 
                         <label for="complaintLocation">
                             Issue Location
@@ -786,25 +704,121 @@
                             placeholder="Enter the location of the issue"
                             required>
 
-
                         <button
                             type="submit"
                             class="primary-button full-button">
-
                             Submit Complaint
-
                         </button>
 
                     </form>
-
-
-                    <!-- COMPLAINT RESPONSE -->
 
                     <div
                         id="complaintMessage"
                         class="result-text"
                         role="status"
                         aria-live="polite">
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ======================================
+                 TRACK COMPLAINT SECTION
+            ======================================= -->
+
+            <section
+                id="trackComplaintSection"
+                class="dashboard-section hidden">
+
+                <div class="section-card">
+
+                    <p class="eyebrow">COMPLAINT TRACKING</p>
+
+                    <h2>Track Your Complaint</h2>
+
+                    <p class="muted">
+                        Enter your Complaint ID and the email address
+                        used when submitting the complaint.
+                    </p>
+
+                    <form id="trackComplaintForm">
+
+                        <label for="trackComplaintID">
+                            Complaint ID
+                        </label>
+
+                        <input
+                            type="text"
+                            id="trackComplaintID"
+                            placeholder="Enter your Complaint ID"
+                            required>
+
+                        <label for="trackComplaintEmail">
+                            Email Address
+                        </label>
+
+                        <input
+                            type="email"
+                            id="trackComplaintEmail"
+                            placeholder="Enter your registered email"
+                            required>
+
+                        <button
+                            type="submit"
+                            class="primary-button full-button">
+                            Track Complaint
+                        </button>
+
+                    </form>
+
+                    <p
+                        id="trackComplaintMessage"
+                        class="result-text"
+                        role="status"
+                        aria-live="polite">
+                    </p>
+
+                    <div id="trackComplaintResult" class="hidden">
+
+                        <h3>Complaint Details</h3>
+
+                        <p>
+                            <strong>Complaint ID:</strong>
+                            <span id="trackResultID"></span>
+                        </p>
+
+                        <p>
+                            <strong>Title:</strong>
+                            <span id="trackResultTitle"></span>
+                        </p>
+
+                        <p>
+                            <strong>Department:</strong>
+                            <span id="trackResultDepartment"></span>
+                        </p>
+
+                        <p>
+                            <strong>Status:</strong>
+                            <span id="trackResultStatus"></span>
+                        </p>
+
+                        <p>
+                            <strong>Submitted:</strong>
+                            <span id="trackResultSubmitted"></span>
+                        </p>
+
+                        <p>
+                            <strong>Last Updated:</strong>
+                            <span id="trackResultUpdated"></span>
+                        </p>
+
+                        <p>
+                            <strong>Resolution Deadline:</strong>
+                            <span id="trackResultDeadline"></span>
+                        </p>
+
                     </div>
 
                 </div>
@@ -830,5 +844,4 @@
     </script>
 
 </body>
-
 </html>
